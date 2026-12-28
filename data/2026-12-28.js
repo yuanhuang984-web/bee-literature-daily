@@ -1,259 +1,273 @@
 window.BEE_LIT_CURRENT_DAY = {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28 12:05 CST",
-  "count": 10,
+  "generated_at": "2026-12-28 12:51 CST",
+  "count": 8,
+  "fresh_count": 0,
+  "classic_count": 8,
   "papers": [
     {
       "id": "2026-12-28-01",
-      "doi": "10.1038/s41467-026-79647-7",
-      "url": "https://doi.org/10.1038/s41467-026-79647-7",
-      "title_en": "A pesticide assessment-monitoring-feedback approach for safeguarding pollinators",
-      "title_zh": "保护传粉昆虫的农药评估-监测-反馈方法",
-      "journal": "Nature Communications",
+      "doi": "10.1126/science.1215025",
+      "url": "https://doi.org/10.1126/science.1215025",
+      "title_en": "Neonicotinoid Pesticide Reduces Bumble Bee Colony Growth and Queen Production",
+      "title_zh": "新烟碱类杀虫剂降低熊蜂群落生长与蜂王产量",
+      "journal": "Science",
       "journal_tier": "CNS及子刊",
-      "publication_date": "2026-12-21",
+      "publication_date": "2012-03-30",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
       "categories": [
         "bee_biology"
       ],
       "category_labels": [
         "蜂类生物"
       ],
-      "one_sentence_takeaway": "本研究确立了熊蜂农药风险阈值，构建了将现实世界农药风险整合至环境风险评估的评估-监测-反馈方法。",
+      "one_sentence_takeaway": "本研究通过野外自然条件下的暴露实验证实，低剂量的广谱新烟碱类杀虫剂（如吡虫啉）会显著降低熊蜂的群落生长速率、繁殖成功率以及下一代蜂王的产量，揭示了杀虫剂引发传粉昆虫死亡的内在机制。",
       "key_points": [
-        "研究背景与方法：针对现有农药监管框架无法充分捕捉现实暴露及其对非目标物种影响的问题，本研究通过将农药风险与熊蜂（Bombus terrestris）的蜂群级结果联系起来，确定并支持了蜜蜂的农药风险阈值。",
-        "关键实验结果：确立的风险阈值不仅为简化且现实保护的农药审批流程提供了基础，还辅以可用于完善环境风险评估的上市后监测机制。",
-        "学术或应用价值：该方法建构于现有监管工具和标准毒性测试之上，为将现实世界的农药风险切实纳入环境风险评估提供了务实且直接的途径，满足了国际政策制定者与科研人员的迫切需求。"
+        "研究背景与方法：将发育中的熊蜂群落暴露于低水平的新烟碱类杀虫剂（吡虫啉）中，随后将其释放在自然条件下进行觅食，并同步关注其他研究中新烟碱类对野生蜜蜂导航能力的影响。",
+        "关键实验结果：受试熊蜂群落表现出群落生长受阻、繁殖成功率下降，且产生用于建立后续代际的蜂王数量显著减少；同时低剂量中毒也严重削弱了野外蜜蜂的归巢成功率。",
+        "学术或应用价值：该研究明确了新烟碱类杀虫剂对社会性传粉昆虫的负面生态机制，为全球范围内蜂群数量下降与传粉危机提供了关键的科学证据，对农药环境风险评估与生物多样性保护具有重大指导意义。"
       ],
-      "author_lineage": "第一兼通讯作者Jessica Knapp来自隆德大学，h指数为16，是该领域的资深学者。其历史代表作广泛发表于《Nature》、《Nature Ecology & Evolution》等顶级期刊，长期专注于全球景观下农药使用对熊蜂等传粉昆虫的负面影响、生态特征与景观环境的交互作用研究，具有深厚且连续的研究基础。",
-      "authors_preview": "Jessica Knapp, Charlie Nicholson, Maj Rundlöf",
+      "author_lineage": "第一作者 Penelope R. Whitehorn 长期专注于系统性杀虫剂生态风险与野生熊蜂的寄生物免疫研究；通讯作者 Dave Goulson 则是该领域的国际顶尖学者（h指数高达117），其团队长期深耕于蜜蜂等传粉昆虫衰退机制、杀虫剂生态毒理学以及昆虫生物量下降研究，为评估新烟碱类农药的环境危害奠定了核心科学基础。",
+      "authors_preview": "Penelope R. Whitehorn, Stephanie O’Connor, Felix L. Wäckers, Dave Goulson",
       "first_author": {
-        "name": "Jessica Knapp",
-        "institution": "Lund University",
-        "h_index": 16,
-        "cited_by_count": 1071,
+        "name": "Penelope R. Whitehorn",
+        "institution": "University of Stirling",
+        "h_index": 22,
+        "cited_by_count": 5520,
         "is_established": true
       },
       "corresponding_author": {
-        "name": "Jessica Knapp",
-        "institution": "Lund University",
-        "h_index": 16,
-        "cited_by_count": 1071,
+        "name": "Dave Goulson",
+        "institution": "University of Stirling",
+        "h_index": 117,
+        "cited_by_count": 62144,
         "is_established": true
       },
-      "source_api": "PubMed+OpenAlex"
+      "source_api": "OpenAlex-CNS"
     },
     {
       "id": "2026-12-28-02",
-      "doi": "10.1007/s11356-020-12318-2",
-      "url": "https://doi.org/10.1007/s11356-020-12318-2",
-      "title_en": "Pesticide residues in daily bee pollen samples (April–July) from an intensive agricultural region in Southern Germany",
-      "title_zh": "德国南部集约化农业区日常蜂花粉样品（4-7月）中的农药残留",
-      "journal": "Environmental Science and Pollution Research",
-      "journal_tier": "JCR 1区 (指标达标)",
-      "publication_date": "2021-01-11",
+      "doi": "10.1126/science.1232728",
+      "url": "https://doi.org/10.1126/science.1232728",
+      "title_en": "Plant-Pollinator Interactions over 120 Years: Loss of Species, Co-Occurrence, and Function",
+      "title_zh": "120年来的植物与传粉者相互作用：物种丧失、共现与功能退化",
+      "journal": "Science",
+      "journal_tier": "CNS及子刊",
+      "publication_date": "2013-03-01",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
       "categories": [
         "bee_biology",
-        "bee_products",
         "social_insects"
       ],
       "category_labels": [
         "蜂类生物",
-        "蜂产品",
         "社会性昆虫"
       ],
-      "one_sentence_takeaway": "本研究对德国南部果树种植区102个日常蜂花粉样本进行了多农药残留分析，发现近90%的样本含有1至13种农药，最高浓度达4500 ng/g，并对其生态风险进行了评估。",
+      "one_sentence_takeaway": "本研究通过对比120多年前后的历史数据发现，在气候变化和景观改造的背景下，植物与传粉者的相互作用网络发生了显著退化，传粉蜂的访问频率及对特定植物的忠实度均显著下降。",
       "key_points": [
-        "研究背景与方法：于2018年4月至7月在德国南部果树种植区采集了102个日常花粉样本，利用多农药残留分析方法检测了260多种农药。",
-        "关键实验结果：近90%的花粉样本检测出1至13种农药，共检测出29种农药，最高浓度达4500 ng/g，且在4月、5月上旬及6月下旬出现峰值。",
-        "学术或应用价值：通过计算花粉危险商数（PHQ），为评估集约化农业环境中农药对蜜蜂及野生传粉昆虫的健康风险提供了重要数据支持。"
+        "研究背景与方法：利用美国伊利诺伊州卡林维尔地区19世纪末查尔斯·罗伯逊采集的详尽历史数据集，结合20世纪70年代以及2009—2010年的重复采样调查，分析了120多年来气候变化和土地利用变化对植物-传粉者相互作用网络的影响。",
+        "关键实验结果：随着时间推移，传粉者的功能不断下降，蜜蜂和其他传粉昆虫表现出较低的访问速率以及对个别植物物种较低的忠实度，导致物种丧失和共现率下降。",
+        "学术或应用价值：该研究揭示了长期全球变化对野生传粉昆虫及其生态功能的深远影响，强调了保护野生蜂类多样性对于维持植物繁衍和生态系统稳定性的至关重要性。"
       ],
-      "author_lineage": "第一及通讯作者Carolin Friedle隶属于霍恩海姆大学（University of Hohenheim）。目前其学术履历尚处于起步阶段（h指数为3，发文量5篇），主要关注农业生态环境中的农药残留及其对传粉昆虫的潜在影响。",
-      "authors_preview": "Carolin Friedle, Klaus Wallner, Peter Rosenkranz, Dieter Martens, Walter Vetter",
+      "author_lineage": "第一兼通讯作者 Laura A. Burkle 是生态学领域的资深学者（h指数39，总引用超7万次），长期致力于植物-传粉者多样性、物种相互作用网络及全球变化生态学研究。其代表作广泛发表于《Science》、《Biological Reviews》等顶级期刊，在蜂类传粉生态及全球变暖对生态网络的影响研究中具有深远的学术影响力。",
+      "authors_preview": "Laura A. Burkle, John C. Marlin, Tiffany Marie Knight",
       "first_author": {
-        "name": "Carolin Friedle",
-        "institution": "University of Hohenheim",
-        "h_index": 3,
-        "cited_by_count": 132,
-        "is_established": false
+        "name": "Laura A. Burkle",
+        "institution": "Washington University in St. Louis",
+        "h_index": 39,
+        "cited_by_count": 7369,
+        "is_established": true
       },
       "corresponding_author": {
-        "name": "Carolin Friedle",
-        "institution": "University of Hohenheim",
-        "h_index": 3,
-        "cited_by_count": 132,
-        "is_established": false
+        "name": "Laura A. Burkle",
+        "institution": "Washington University in St. Louis",
+        "h_index": 39,
+        "cited_by_count": 7369,
+        "is_established": true
       },
-      "source_api": "PubMed+OpenAlex"
+      "source_api": "OpenAlex-CNS"
     },
     {
       "id": "2026-12-28-03",
-      "doi": "10.1126/science.aaa1190",
-      "url": "https://doi.org/10.1126/science.aaa1190",
-      "title_en": "Country-specific effects of neonicotinoid pesticides on honey bees and wild bees",
-      "title_zh": "新烟碱类杀虫剂对蜜蜂和野生蜂的特定国家/地区影响",
+      "doi": "10.1126/science.1153069",
+      "url": "https://doi.org/10.1126/science.1153069",
+      "title_en": "Nutritional Control of Reproductive Status in Honeybees via DNA Methylation",
+      "title_zh": "通过DNA甲基化对蜜蜂生殖状态的营养调控",
       "journal": "Science",
       "journal_tier": "CNS及子刊",
-      "publication_date": "2017-06-30",
+      "publication_date": "2008-03-13",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
       "categories": [
-        "bee_biology"
+        "bee_biology",
+        "bee_products"
       ],
       "category_labels": [
-        "蜂类生物"
+        "蜂类生物",
+        "蜂产品"
       ],
-      "one_sentence_takeaway": "该研究通过多国大型野外实验发现，新烟碱类种子处理对蜜蜂和野生蜂产生不同程度的负面甚至越冬群体衰退影响，削弱了其后续种群建立能力。",
+      "one_sentence_takeaway": "本研究首次通过实验证明抑制蜜蜂幼虫体内的DNA甲基转移酶Dnmt3可模拟蜂王浆的效应，使幼虫发育为具生殖能力的蜂王，揭示了营养通过表观遗传调控蜜蜂发育命运的分子机制。",
       "key_points": [
-        "研究背景与方法：利用大型野外实验，在匈牙利、德国和英国三个国家评估了新烟碱类包衣种子（噻虫胺或噻虫嗪）对三种蜜蜂及野生蜂在商业油菜种植中的影响。",
-        "关键实验结果：蜜蜂在开花期表现出因国而异的负面（匈牙利、英国）或正面（德国）影响；匈牙利的蜜蜂负面影响持续过冬并导致次年春季群落规模下降24%，野生蜂繁殖力也与农药残留呈负相关。",
-        "学术或应用价值：研究揭示了新烟碱类杀虫剂会削弱蜂群在接触一年后建立新种群的能力，为评估农药环境风险和制定农药监管政策提供了关键的科学依据。"
+        "研究背景与方法：针对基因型相同的蜜蜂雌性幼虫因饲喂蜂王浆差异发育为蜂王或工蜂的现象，采用RNA干扰技术沉默新孵化幼虫体内的DNA甲基转移酶Dnmt3基因表达，观察其发育轨迹的影响。",
+        "关键实验结果：沉默Dnmt3表达产生了与饲喂蜂王浆类似的效果，绝大多数经小干扰RNA处理的个体最终发育成卵巢完全发育的蜂王。",
+        "学术或应用价值：表明蜜蜂中的DNA甲基化用于储存表观遗传信息，且该信息受营养输入的调节，表观遗传修饰的灵活性是决定其生殖与行为命运转变的基础，对理解昆虫社会性进化具有重大意义。"
       ],
-      "author_lineage": "第一兼通讯作者Ben Alex Woodcock是生态学领域的资深学者（h指数高达58，发文213篇）。其长期致力于生物多样性、生态系统功能弹性及传粉昆虫损失研究，在《Trends in Ecology & Evolution》《Science》《Nature Communications》及《PNAS》等顶级期刊发表多篇高影响力代表作，在该生态毒理与昆虫保护领域具有极高的国际学术声誉和深厚的研究积淀。",
-      "authors_preview": "Ben Alex Woodcock, James M. R. Bullock, Richard F. Shore, Matthew S. Heard, M. Glória Pereira, John W. Redhead et al.",
+      "author_lineage": "第一作者Robert Kucharski与通讯作者Ryszard Maleszka均来自澳大利亚国立大学，在社会性昆虫基因组学与表观遗传学领域深耕多年。两人曾共同参与《蜜蜂基因组计划》（Nature, 2006），并在Science、Nature等顶级期刊发表多项里程碑式研究，系统揭示了DNA甲基化在蜜蜂大脑及生殖分化中的核心调控作用。",
+      "authors_preview": "Robert Kucharski, Joanna Maleszka, Sylvain Forêt, Ryszard Maleszka",
       "first_author": {
-        "name": "Ben Alex Woodcock",
-        "institution": "Natural Environment Research Council",
-        "h_index": 58,
-        "cited_by_count": 17145,
+        "name": "Robert Kucharski",
+        "institution": "Australian National University",
+        "h_index": 29,
+        "cited_by_count": 8234,
         "is_established": true
       },
       "corresponding_author": {
-        "name": "Ben Alex Woodcock",
-        "institution": "Natural Environment Research Council",
-        "h_index": 58,
-        "cited_by_count": 17145,
+        "name": "Ryszard Maleszka",
+        "institution": "Australian National University",
+        "h_index": 59,
+        "cited_by_count": 16881,
         "is_established": true
       },
-      "source_api": "PubMed+OpenAlex"
+      "source_api": "OpenAlex-CNS"
     },
     {
       "id": "2026-12-28-04",
-      "doi": "10.1038/ncomms12459",
-      "url": "https://doi.org/10.1038/ncomms12459",
-      "title_en": "Impacts of neonicotinoid use on long-term population changes in wild bees in England",
-      "title_zh": "新烟碱类农药使用对英格兰野生蜂长期种群变化的影响",
-      "journal": "Nature Communications",
+      "doi": "10.1126/science.1108197",
+      "url": "https://doi.org/10.1126/science.1108197",
+      "title_en": "Haploidploidy and the Evolution of the Social Insect",
+      "title_zh": "单倍二倍性与社会性昆虫的进化",
+      "journal": "Science",
       "journal_tier": "CNS及子刊",
-      "publication_date": "2016-08-16",
+      "publication_date": "1976-01-23",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
+      "categories": [
+        "bee_biology",
+        "social_insects"
+      ],
+      "category_labels": [
+        "蜂类生物",
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "本研究结合亲缘选择理论与性别比例理论，通过对20种单配偶蚁及其他昆虫投资比例的量化分析，证实了单倍二倍性在社会性昆虫进化中的关键作用及工蚁-蜂王冲突机制。",
+      "key_points": [
+        "研究背景与方法：结合汉密尔顿的亲缘选择理论与费舍尔的性别比例理论，针对单倍二倍性的膜翅目昆虫，系统分析了20种单配偶蚁、奴役蚁、多配偶蚁及独居蜂等昆虫的投资比例与性别比数据。",
+        "关键实验结果：发现单配偶蚁的雌雄投资比例确实约为1:3，而奴役蚁和独居蜂比例约为1:1，证实了性别比与繁殖成本的逆相关关系，并揭示了工蚁与蜂王之间的利益冲突机制。",
+        "学术或应用价值：为亲缘选择理论、性别比例理论以及亲代-子代冲突假说提供了坚实的量化证据，阐明了单倍二倍性在社会性昆虫进化中独一无二的作用。"
+      ],
+      "author_lineage": "第一作者Robert L. Trivers是进化生物学界的泰斗（H指数42，总引用超3.8万次），长期任职于哈佛大学。他在行为生态学领域奠定了基石，其代表作涵盖互惠利他主义（1971）、亲代投资与性选择（1972）、亲代-子代冲突（1974）以及本研究所涉及的性别比例与单倍二倍性进化，构成了现代社会生物学核心理论框架。",
+      "authors_preview": "Robert L. Trivers, Hope Hare",
+      "first_author": {
+        "name": "Robert L. Trivers",
+        "institution": "Harvard University",
+        "h_index": 42,
+        "cited_by_count": 38646,
+        "is_established": true
+      },
+      "corresponding_author": {
+        "name": "Hope Hare",
+        "institution": "Harvard University",
+        "h_index": 0,
+        "cited_by_count": 0,
+        "is_established": false
+      },
+      "source_api": "OpenAlex-CNS"
+    },
+    {
+      "id": "2026-12-28-05",
+      "doi": "10.1126/science.290.5494.1166",
+      "url": "https://doi.org/10.1126/science.290.5494.1166",
+      "title_en": "Survival for Immunity: The Price of Immune System Activation for Bumblebee Workers",
+      "title_zh": "为免疫而生存：熊蜂工蜂付出免疫系统激活的代价",
+      "journal": "Science",
+      "journal_tier": "CNS及子刊",
+      "publication_date": "2000-11-10",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
       "categories": [
         "bee_biology"
       ],
       "category_labels": [
         "蜂类生物"
       ],
-      "one_sentence_takeaway": "本研究利用英国18年国家野生蜂分布数据与动态贝叶斯占用模型，证实了油菜田新烟碱类种子处理会导致野生蜂种群灭绝率显著上升。",
+      "one_sentence_takeaway": "本研究揭示了昆虫激活免疫系统会带来巨大的生存代价，在限制食物补偿的情况下，熊蜂工蜂因免疫诱导导致的生存率显著下降了50%至70%。",
       "key_points": [
-        "研究背景与方法：整合了英国62种野生蜂长达18年的国家分布数据，并结合油菜田中新烟碱类农药的使用量，运用多物种动态贝叶斯占用模型进行分析。",
-        "关键实验结果：新烟碱类杀虫剂的使用会导致野生蜂种群消亡率显著增加；以油菜为食的蜂类虽然能从作物覆盖中获益，但其受到的负面影响是非作物觅食蜂类的三倍。",
-        "学术或应用价值：研究表明新烟碱类的亚致死效应会扩大并导致蜂类生物多样性丧失，限制新烟碱类的使用有助于遏制蜂类种群的下降趋势。"
+        "研究背景与方法：以熊蜂(Bombus terrestris)工蜂为研究对象，在饥饿状态下（不进行资源补偿）通过注射脂多糖和微乳胶珠来诱导其免疫系统，探究免疫防御带来的间接生存代价。",
+        "关键实验结果：与对照组相比，免疫系统被诱导的熊蜂工蜂生存率显著下降了50%至70%，证实了免疫激活本身会严重削弱宿主的生存适应度。",
+        "学术或应用价值：该经典研究为生态免疫学领域奠定了重要基础，阐明了寄生虫间接代价的生理机制，对理解社会性昆虫的免疫资源分配与生存权衡具有重要启发意义。"
       ],
-      "author_lineage": "第一及通讯作者Ben Alex Woodcock长期任职于英国生态与水文中心（UKCEH），是生态学领域的资深学者（h指数高达58）。其核心研究脉络聚焦于全球生态系统功能多样性、农药（如新烟碱类）对蜜蜂及野生蜂的多重影响以及昆虫传粉者的广泛消亡机制，在《Science》《Nature Communications》《PNAS》等顶级期刊发表了一系列具有全球影响力的代表作。",
-      "authors_preview": "Ben Alex Woodcock, Nick J. B. Isaac, James M. R. Bullock, David B. Roy, David G. Garthwaite, Andrew Crowe et al.",
+      "author_lineage": "第一兼通讯作者Yannick Moret是该领域的资深学者（h指数达40，总引用超6800次），长期深耕于昆虫免疫学与生态免疫学方向。其代表作发表于《Science》和《Proceedings of the Royal Society B》等顶级期刊，多篇论文被广泛引用，奠定了其在昆虫免疫防御与演化生态学研究中的国际影响力。",
+      "authors_preview": "Yannick Moret, Paul Schmid‐Hempel",
       "first_author": {
-        "name": "Ben Alex Woodcock",
-        "institution": "UK Centre for Ecology & Hydrology",
-        "h_index": 58,
-        "cited_by_count": 17145,
+        "name": "Yannick Moret",
+        "institution": "ETH Zurich",
+        "h_index": 40,
+        "cited_by_count": 6844,
         "is_established": true
       },
       "corresponding_author": {
-        "name": "Ben Alex Woodcock",
-        "institution": "UK Centre for Ecology & Hydrology",
-        "h_index": 58,
-        "cited_by_count": 17145,
+        "name": "Yannick Moret",
+        "institution": "ETH Zurich",
+        "h_index": 40,
+        "cited_by_count": 6844,
         "is_established": true
       },
-      "source_api": "PubMed+OpenAlex"
-    },
-    {
-      "id": "2026-12-28-05",
-      "doi": "10.1080/00218839.2026.2778254",
-      "url": "https://doi.org/10.1080/00218839.2026.2778254",
-      "title_en": "Small hive beetle opportunistically acquiring food during trophallactic feeding between two honey bee workers",
-      "title_zh": "小蜂房甲虫在两只工蜂口对口喂食期间机会性获取食物的现象",
-      "journal": "Journal of Apicultural Research",
-      "journal_tier": "JCR 1区",
-      "publication_date": "2026-12-22",
-      "categories": [
-        "bee_biology",
-        "social_insects"
-      ],
-      "category_labels": [
-        "蜂类生物",
-        "社会性昆虫"
-      ],
-      "one_sentence_takeaway": "本研究首次在实验室观察到雌性小蜂房甲虫在开普蜜蜂工蜂口哺喂食期间机会性获取食物的行为，揭示了该寄生虫可能存在被低估的摄食机制及越冬生存优势。",
-      "key_points": [
-        "研究背景与方法：针对小蜂房甲虫（SHB）是否能在蜜蜂工蜂的口哺喂食（trophallaxis）期间机会性获取食物这一未知问题，通过实验室的单次详细观察记录进行了探究。",
-        "关键实验结果：首次记录了一只雌性成虫在两只开普蜜蜂工蜂进行口哺喂食时乘机获取食物的现象，推测该行为可能因检测偏差而在以往被低估。",
-        "学术或应用价值：该行为可能赋予甲虫在蜂群结团越冬期间独特的生存优势，并为其在面对无法诱导进食的其他真社会性蜂类宿主时提供潜在的食物获取机制，呼吁未来开展更多相关研究。"
-      ],
-      "author_lineage": "第一及通讯作者 Peter Neumann 现就职于伯尔尼大学，拥有资深的学术背景（h指数达30，总引用超2700次）。其早期的代表性工作多见于数学领域的经典期刊（如Mathematische Zeitschrift和Journal of the London Mathematical Society），近年来在昆虫学尤其是蜜蜂寄生虫与行为学研究方面亦有重要贡献。",
-      "authors_preview": "Peter Neumann",
-      "first_author": {
-        "name": "Peter Neumann",
-        "institution": "University of Bern",
-        "h_index": 30,
-        "cited_by_count": 2782,
-        "is_established": true
-      },
-      "corresponding_author": {
-        "name": "Peter Neumann",
-        "institution": "University of Bern",
-        "h_index": 30,
-        "cited_by_count": 2782,
-        "is_established": true
-      },
-      "source_api": "OpenAlex"
+      "source_api": "OpenAlex-CNS"
     },
     {
       "id": "2026-12-28-06",
-      "doi": "10.1002/ecy.70652",
-      "url": "https://doi.org/10.1002/ecy.70652",
-      "title_en": "Parasitism‐induced changes to bumble bee foraging can drive evolution of phytochemical phenotype in a forage plant",
-      "title_zh": "寄生虫诱导的熊蜂觅食行为改变可驱动饲料植物植物化学表型的演化",
-      "journal": "Ecology",
-      "journal_tier": "JCR 1区",
-      "publication_date": "2026-12-18",
+      "doi": "10.1126/science.aaa7031",
+      "url": "https://doi.org/10.1126/science.aaa7031",
+      "title_en": "Climate change impacts on bumblebees converge across continents",
+      "title_zh": "气候变化对全球蜂类的影响跨大陆呈现一致性趋同",
+      "journal": "Science",
+      "journal_tier": "CNS及子刊",
+      "publication_date": "2015-07-09",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
       "categories": [
-        "bee_biology",
-        "social_insects"
+        "bee_biology"
       ],
       "category_labels": [
-        "蜂类生物",
-        "社会性昆虫"
+        "蜂类生物"
       ],
-      "one_sentence_takeaway": "研究发现受寄生虫感染的熊蜂会表现出自我治疗行为，优先访花药用植物化学型的植物，从而显著改变植物传粉格局并驱动下一代植物化学表型的演化。",
+      "one_sentence_takeaway": "本研究基于北美与欧洲110年的长期观测数据，发现气候变化导致蜂类在南部边界范围萎缩、北部边界未能跟上变暖步伐且南部物种向更高海拔迁移，且这些趋势独立于土地利用和农药使用。",
       "key_points": [
-        "研究背景与方法：利用常见寄生虫、熊蜂宿主以及具有多种共存化学型的蜂媒植物（Monarda fistulosa）之间的相互作用，通过帐篷实验测试了寄生虫感染对药用与非药用化学型植物传粉和繁殖的差异化影响。",
-        "关键实验结果：受感染的熊蜂表现出自我治疗行为，偏好药用化学型，而未感染的熊蜂则无明显偏好；这种行为导致受感染熊蜂的传粉使F1代中药用植物与非药用植物的比例大幅提升（3.7:1 vs. 1.6:1）。",
-        "学术或应用价值：该研究首次证明了宿主自愈等适应性行为对较低营养级生态和演化的深远影响，揭示了传粉者寄生虫可作为植物花蜜报酬化学成分演化的选择驱动力。"
+        "研究背景与方法：利用跨越欧洲和北美110年的长期观测数据，对蜂类物种在全纬度、热限以及海拔梯度的气候变化相关分布区位移进行了全面测试。",
+        "关键实验结果：发现跨大陆一致的趋势，表现为物种在北方分布极限未能随时间跟上变暖步伐、南方分布边界出现萎缩，以及南部物种向更高海拔迁移，且这些影响独立于土地利用变化或杀虫剂施用。",
+        "学术或应用价值：强调了在物种的前缘和后缘纬度及热限测试气候影响的必要性，为理解全球气候变暖对社会性昆虫及生态系统的影响提供了关键跨大陆证据。"
       ],
-      "author_lineage": "第一及通讯作者 Gordon M. Fitch 来自约克大学，在生态学领域已发表多篇高影响力论文（h指数12），长期致力于熊蜂生态学、城市化对野生蜂类群落的影响及昆虫行为生态学研究，其在蜜蜂自然史和行为驱动机制方面的深厚积累为本研究提供了坚实支撑。",
-      "authors_preview": "Gordon M. Fitch, Brooke Donzelli, Rebecca E. Irwin, Ken Keefover‐Ring, Lynn S. Adler",
+      "author_lineage": "第一兼通讯作者Jeremy Thomas Kerr来自渥太华大学，是生态学领域的资深学者（h指数58，作品被引用超1.8万次）。其研究长期聚焦于生物地理学、宏观生态学及气候变化对生物多样性的影响，在《Science》《Ecology Letters》等顶级期刊发表了一系列关于气候变暖与蜂类大范围衰退的重要经典论文，确立了其在该领域的国际领先地位。",
+      "authors_preview": "Jeremy Thomas Kerr, Alana Pindar, Paul Galpern, Laurence Packer, Simon Geoffrey Potts, Stuart Roberts et al.",
       "first_author": {
-        "name": "Gordon M. Fitch",
-        "institution": "York University",
-        "h_index": 12,
-        "cited_by_count": 542,
+        "name": "Jeremy Thomas Kerr",
+        "institution": "University of Ottawa",
+        "h_index": 58,
+        "cited_by_count": 18496,
         "is_established": true
       },
       "corresponding_author": {
-        "name": "Gordon M. Fitch",
-        "institution": "York University",
-        "h_index": 12,
-        "cited_by_count": 542,
+        "name": "Jeremy Thomas Kerr",
+        "institution": "University of Ottawa",
+        "h_index": 58,
+        "cited_by_count": 18496,
         "is_established": true
       },
-      "source_api": "OpenAlex"
+      "source_api": "OpenAlex-CNS"
     },
     {
       "id": "2026-12-28-07",
-      "doi": "10.1111/1365-2745.70546",
-      "url": "https://doi.org/10.1111/1365-2745.70546",
-      "title_en": "Incorporating multiple sampling methodologies in characterising plant interactions reveals overlooked foraging diversity for a wild bumblebee",
-      "title_zh": "整合多种采样方法表征植物相互作用揭示了野生熊蜂被忽视的觅食多样性",
-      "journal": "Journal of Ecology",
-      "journal_tier": "JCR 1区 (指标达标)",
-      "publication_date": "2026-12-25",
+      "doi": "10.1126/science.1220941",
+      "url": "https://doi.org/10.1126/science.1220941",
+      "title_en": "Global Honey Bee Viral Landscape Altered by a Parasitic Mite",
+      "title_zh": "寄生螨类改变了全球蜜蜂病毒的多样性格局",
+      "journal": "Science",
+      "journal_tier": "CNS及子刊",
+      "publication_date": "2012-06-07",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
       "categories": [
         "bee_biology",
         "social_insects"
@@ -262,147 +276,70 @@ window.BEE_LIT_CURRENT_DAY = {
         "蜂类生物",
         "社会性昆虫"
       ],
-      "one_sentence_takeaway": "本研究通过整合野外观察、肠道内容物和花粉宏条形码技术，发现多方法联合可使检测到的野生熊蜂植物相互作用增加六倍以上，彻底改变了传统植物-传粉者网络的拓扑结构与特化认知。",
+      "one_sentence_takeaway": "本研究利用瓦螨入侵夏威夷蜜蜂种群的自然契机，发现瓦螨寄生显著提高了畸形翅病毒（DWV）的感染率与病毒滴度，并极大地降低了其病毒株多样性，从而驱动了特定优势毒株的全球流行。",
       "key_points": [
-        "研究背景与方法：针对传统植物-传粉网络多依赖单一野外观察而系统性低估觅食多样性的问题，本研究整合了野外访花观察、肠道内摄入植物成分宏条形码以及花粉篮携带花粉宏条形码三种互补方法。",
-        "关键实验结果：多方法结合使检测到的植物相互作用增加了六倍以上，揭示了常规调查排除的风媒植物等饮食联系，并捕捉到花期前后觅食广度的季节性变化，证明野外观察显著高估了传粉者的特化程度。",
-        "学术或应用价值：研究强调了根据功能结果定义相互作用并结合多种方法的必要性，揭示了生态网络中未被检测到的结构，为野生传粉者生境管理中植物类群的优先保护提供了重要科学依据。"
+        "研究背景与方法：利用寄生性瓦螨（Varroa mite）自然入侵夏威夷蜜蜂种群的契机，系统追踪并调查了蜜蜂病毒在流行率、病毒载量及病毒株多样性方面的动态变化。",
+        "关键实验结果：瓦螨寄生导致单一病毒——畸形翅病毒（DWV）在蜂群中的感染率从约10%飙升至100%，伴随病毒滴度百万倍的增长，并造成病毒多样性骤减，最终确立了单一优势DWV毒株的主导地位。",
+        "学术或应用价值：揭示了瓦螨在全球范围内的扩散如何自然选择并促使DWV演化为全球分布最广、传染性最强的昆虫病毒之一，对深入理解蜂群崩溃及蜜蜂病理学具有里程碑意义。"
       ],
-      "author_lineage": "第一及通讯作者Christian Gostout目前隶属于巴斯克气候变化中心（Basque Centre for Climate Change）。其历史发表记录显示目前处于学术生涯的早期阶段，相关研究工作正逐步聚焦于植物-传粉者相互作用生态学及分子生态学方法应用领域。",
-      "authors_preview": "Christian Gostout, Luis Javier Chueca, Jon Poza, Xabier Salgado-Irazabal, Estefanía Tobajas, Jennifer Rose et al.",
+      "author_lineage": "第一作者 Stephen John Martin（谢菲尔德大学）与通讯作者 Declan C. Schroeder（英国海洋生物学协会）均为该领域的资深学者（h指数分别高达57和47）。两人在蜂学与病毒学领域合作深厚，其代表作长期聚焦于瓦螨作为病原传播媒介与畸形翅病毒驱动全球蜂群损失的演化机制研究。",
+      "authors_preview": "Stephen John Martin, Andrea C. Highfield, Laura E. Brettell, Ethel M. Villalobos, Giles E. Budge, Michelle E. Powell et al.",
       "first_author": {
-        "name": "Christian Gostout",
-        "institution": "Basque Centre for Climate Change",
-        "h_index": 1,
-        "cited_by_count": 1,
-        "is_established": false
+        "name": "Stephen John Martin",
+        "institution": "University of Sheffield",
+        "h_index": 57,
+        "cited_by_count": 12032,
+        "is_established": true
       },
       "corresponding_author": {
-        "name": "Christian Gostout",
-        "institution": "Basque Centre for Climate Change",
-        "h_index": 1,
-        "cited_by_count": 1,
-        "is_established": false
+        "name": "Declan C. Schroeder",
+        "institution": "Marine Biological Association of the United Kingdom",
+        "h_index": 47,
+        "cited_by_count": 10863,
+        "is_established": true
       },
-      "source_api": "OpenAlex"
+      "source_api": "OpenAlex-CNS"
     },
     {
       "id": "2026-12-28-08",
-      "doi": "10.1093/aob/mcag402",
-      "url": "https://doi.org/10.1093/aob/mcag402",
-      "title_en": "Pollinator identity shapes offspring quantity, relatedness, and lifetime fitness in two California annuals (Clarkia)",
-      "title_zh": "传粉者身份决定了两种加州克拉克草后代的数量、亲缘关系及终生适应度",
-      "journal": "Annals of Botany",
-      "journal_tier": "JCR 1区 (指标达标)",
-      "publication_date": "2026-12-22",
+      "doi": "10.1126/science.aax8591",
+      "url": "https://doi.org/10.1126/science.aax8591",
+      "title_en": "Climate change contributes to widespread declines among bumble bees across continents",
+      "title_zh": "气候变化导致北美和欧洲大范围熊蜂数量持续下降",
+      "journal": "Science",
+      "journal_tier": "CNS及子刊",
+      "publication_date": "2020-02-06",
+      "pick_type": "cns_classic",
+      "pick_label": "🏛️ CNS 经典蜂学回顾",
       "categories": [
-        "bee_biology",
-        "social_insects"
+        "bee_biology"
       ],
       "category_labels": [
-        "蜂类生物",
-        "社会性昆虫"
+        "蜂类生物"
       ],
-      "one_sentence_takeaway": "本研究表明传粉者不仅影响植物繁殖数量，还通过塑造后代质量与遗传结构对植物适应度产生深远影响，强调了将后代质量纳入传粉者效能评估的必要性。",
+      "one_sentence_takeaway": "本研究利用北美和欧洲长达数十年的监测数据发现，超出历史耐受极限的高温频率增加是导致全球熊蜂大范围区域性灭绝与数量下降的核心气候机制。",
       "key_points": [
-        "研究背景与方法：以加州一年生植物Clarkia concinna和C. breweri为对象，通过野外单次访问观测量化花粉沉积与结实率，并结合温室培养与后代基因分型，全面评估不同传粉功能群对植物繁殖数量、后代终生适应度及果内同胞亲缘关系的影响。",
-        "关键实验结果：在C. breweri中夜间天蛾比蜂类或蜂鸟沉积更多花粉并带来更高的后代终生适应度与更低的亲缘关系；在C. concinna中蜂虻与蜂类的花粉沉积量相似，但蜂虻传粉产生的后代具有更高的终生适应度和更低的亲缘关系。",
-        "学术或应用价值：研究揭示了后代质量和遗传结构是理解传粉者驱动的植物选择的关键指标，合理解释了植物为何演化出看似专门适应时空不可靠传粉者却又吸引广泛访花者的花部特征。"
+        "研究背景与方法：整合了北美与欧洲66种熊蜂的历史长期监测数据，通过分析气候变量（如温度和降水）与物种局地灭绝、新区域定居及丰富度变化的关系，排除了土地利用变化等混淆因素的影响。",
+        "关键实验结果：研究表明，超越历史温度耐受阈值的高温频率上升能够有效预测熊蜂的局地灭绝风险和定居概率，该机制可用于解释各大洲熊蜂地理分布范围缩减的宏观格局。",
+        "学术或应用价值：该成果揭示了气候变化对社会性昆虫及更广泛生物多样性的威胁机制，所建立的预测模型为野生传粉昆虫的保护和区域性灭绝动态评估提供了科学依据。"
       ],
-      "author_lineage": "第一兼通讯作者Kathleen M. Kay是加利福尼亚大学圣克鲁兹分校的资深学者（h指数30），长期致力于植物繁育系统、传粉生态学及植物物种形成的研究。其代表作广泛发表于《Annual Review of Ecology, Evolution, and Systematics》、《Evolution》等生态演化领域顶级期刊，在动物传粉介导的植物进化与遗传分化方向积累了深厚且持续的研究基础。",
-      "authors_preview": "Kathleen M. Kay, Zoe Diaz‐Martin, Shelley A. Sianta, Anita Cisternas‐Fuentes, Jeremie Benjamin Fant",
+      "author_lineage": "第一兼通讯作者 Peter Soroye 长期深耕于全球变化生态学、生物多样性保护及公民科学在物种分布监测中的应用研究。其代表作发表于《Science》《Global Change Biology》等顶级期刊，在运用大数据分析气候变暖对昆虫及两栖动物生存威胁的领域具有较高的学术影响力。",
+      "authors_preview": "Peter Soroye, Tim Newbold, Jeremy Thomas Kerr",
       "first_author": {
-        "name": "Kathleen M. Kay",
-        "institution": "University of California, Santa Cruz",
-        "h_index": 30,
-        "cited_by_count": 2978,
+        "name": "Peter Soroye",
+        "institution": "University of Ottawa",
+        "h_index": 11,
+        "cited_by_count": 1302,
         "is_established": true
       },
       "corresponding_author": {
-        "name": "Kathleen M. Kay",
-        "institution": "University of California, Santa Cruz",
-        "h_index": 30,
-        "cited_by_count": 2978,
+        "name": "Peter Soroye",
+        "institution": "University of Ottawa",
+        "h_index": 11,
+        "cited_by_count": 1302,
         "is_established": true
       },
-      "source_api": "PubMed+OpenAlex"
-    },
-    {
-      "id": "2026-12-28-09",
-      "doi": "10.1016/j.anbehav.2026.123802",
-      "url": "https://doi.org/10.1016/j.anbehav.2026.123802",
-      "title_en": "Parental care and mate desertion in raptors: the case of the European honey buzzard, Pernis apivorus",
-      "title_zh": "猛禽的亲代抚育与配偶遗弃：以欧洲蜂鹰（Pernis apivorus）为例",
-      "journal": "Animal Behaviour",
-      "journal_tier": "JCR 1区",
-      "publication_date": "2026-12-24",
-      "categories": [
-        "social_insects"
-      ],
-      "category_labels": [
-        "社会性昆虫"
-      ],
-      "one_sentence_takeaway": "本研究通过监测欧洲蜂鹰的繁殖行为发现，其亲代抚育并非基于预期的任务共享，而是主要采取性别偏向的任务专业化，且雌鸟遗弃率较低。",
-      "key_points": [
-        "研究背景与方法：以迁徙性中型食虫猛禽欧洲蜂鹰为对象，通过红外相机监测31个巢穴并利用GPS追踪11只成鸟，评估幼鸟独立进食的年龄、不同繁殖阶段的性别抚育贡献及雌鸟遗弃率。",
-        "关键实验结果：与预期相反，幼鸟直至近一个月大才开始自行进食，导致雌鸟延长了在巢内照顾幼鸟的时间；成鸟合作主要基于性别偏向的任务专业化，且雌鸟遗弃率较低。",
-        "学术或应用价值：研究表明幼鸟的猎物处理时间和独立进食年龄是理解猛禽繁殖生物学、性别角色及配偶遗弃的重要参数。"
-      ],
-      "author_lineage": "第一及通讯作者Salvador Rebollo来自阿尔卡拉大学，在生态学领域具有深厚的研究积淀，h指数达27，曾发表过多篇高影响力学术论文。其研究网络广泛，不仅在动物行为学与猛禽生态学方面持续产出，还涉及全球生物多样性与生态系统工程等宏观生态领域。",
-      "authors_preview": "Salvador Rebollo, Luisa M. Díaz‐Aranda, José Manuel Fernández‐Pereira, Jorge A. Martín‐Ávila",
-      "first_author": {
-        "name": "Salvador Rebollo",
-        "institution": "Universidad de Alcalá",
-        "h_index": 27,
-        "cited_by_count": 2461,
-        "is_established": true
-      },
-      "corresponding_author": {
-        "name": "Salvador Rebollo",
-        "institution": "Universidad de Alcalá",
-        "h_index": 27,
-        "cited_by_count": 2461,
-        "is_established": true
-      },
-      "source_api": "OpenAlex"
-    },
-    {
-      "id": "2026-12-28-10",
-      "doi": "10.1111/icad.70169",
-      "url": "https://doi.org/10.1111/icad.70169",
-      "title_en": "Neonicotinoid contamination does not impact bee nesting, abundance or richness in Conservation Reserve Program pollinator habitats (CP42)",
-      "title_zh": "Neonicotinoid contamination does not impact bee nesting, abundance or richness in Conservation Reserve Program pollinator habitats (CP42)",
-      "journal": "Insect Conservation and Diversity",
-      "journal_tier": "JCR 1区",
-      "publication_date": "2026-12-23",
-      "categories": [
-        "social_insects"
-      ],
-      "category_labels": [
-        "社会性昆虫"
-      ],
-      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Increasing conservation habitat is critical for reducing global pollinator declines and is particularly needed in agroecosystems where multiple threats coalesce. The USDA currently administers the Conservation Reserve Program (CRP) pollinator habitat practice ...",
-      "key_points": [
-        "发表于 Insect Conservation and Diversity（JCR 1区），发表日期 2026-12-23。",
-        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
-      ],
-      "author_lineage": "通讯作者 Alexandra Harmon‐Threatt（University of Illinois Urbana-Champaign，h-index=22，总被引 1546）长期深耕相关领域，代表作包括：《Influence of Nesting Characteristics on Health of Wild Bee Communities》(Annual Review of Entomology, 2020)；《Prairie restorations and bees: The potential ability of seed mixes to foster native bee communities》(Basic and Applied Ecology, 2014)。 第一作者 Alexandra Harmon‐Threatt（University of Illinois Urbana-Champaign，h-index=22，总被引 1546）长期深耕相关领域，代表作包括：《Influence of Nesting Characteristics on Health of Wild Bee Communities》(Annual Review of Entomology, 2020)；《Prairie restorations and bees: The potential ability of seed mixes to foster native bee communities》(Basic and Applied Ecology, 2014)。",
-      "authors_preview": "Alexandra Harmon‐Threatt, Ryan J. Leonard, Morgan Mackert, Shih‐Huai Cheng, Anthony C. Yannarell",
-      "first_author": {
-        "name": "Alexandra Harmon‐Threatt",
-        "institution": "University of Illinois Urbana-Champaign",
-        "h_index": 22,
-        "cited_by_count": 1546,
-        "is_established": true
-      },
-      "corresponding_author": {
-        "name": "Alexandra Harmon‐Threatt",
-        "institution": "University of Illinois Urbana-Champaign",
-        "h_index": 22,
-        "cited_by_count": 1546,
-        "is_established": true
-      },
-      "source_api": "OpenAlex"
+      "source_api": "OpenAlex-CNS"
     }
   ]
 };
