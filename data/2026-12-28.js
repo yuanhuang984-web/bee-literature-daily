@@ -1,113 +1,399 @@
 window.BEE_LIT_CURRENT_DAY = {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28 08:30 CST（界面效果示例）",
-  "count": 3,
+  "generated_at": "2026-12-28 11:23 CST",
+  "count": 10,
   "papers": [
     {
-      "id": "demo-01",
-      "doi": "10.1038/demo-bee-biology",
-      "url": "https://www.nature.com/",
-      "title_en": "[Demo Preview] Gut microbiota-mediated metabolic resilience in honey bees (Apis mellifera) under thermal stress",
-      "title_zh": "【界面预览示例】蜜蜂肠道菌群介导高温胁迫下的代谢稳态机制",
+      "id": "2026-12-28-01",
+      "doi": "10.1038/s41467-026-79647-7",
+      "url": "https://doi.org/10.1038/s41467-026-79647-7",
+      "title_en": "A pesticide assessment-monitoring-feedback approach for safeguarding pollinators",
+      "title_zh": "A pesticide assessment-monitoring-feedback approach for safeguarding pollinators",
       "journal": "Nature Communications",
       "journal_tier": "CNS及子刊",
-      "publication_date": "2026-12-27",
-      "categories": ["bee_biology"],
-      "category_labels": ["蜂类生物"],
-      "one_sentence_takeaway": "这是本地阅读窗口的界面预览卡片；部署至 GitHub Actions 并配置 Gemini/OpenAI Key 后，此处将自动展示真实 CNS/JCR 1区文献的一句话核心结论。",
-      "key_points": [
-        "研究背景与方法：展示研究对象（如意大利蜜蜂/中华蜜蜂）、核心实验设计与多组学或行为学分析手段。",
-        "关键实验结果：用具体机制与量化指标提炼论文的核心发现，方便 30 秒内判断是否值得精读全文。",
-        "学术或应用价值：总结该发现对蜂群健康管理、授粉生态或基础生物学研究的启发。"
+      "publication_date": "2026-12-21",
+      "categories": [
+        "bee_biology"
       ],
-      "author_lineage": "【作者脉络展示样式】系统会自动调用 OpenAlex Author API 查询第一作者与通讯作者的真实发文量、h-index 及历史高被引代表作，再由大模型客观总结其课题组在该领域的长期研究脉络（不编造）。",
-      "authors_preview": "Demo Author A, Demo Author B, Senior PI C",
+      "category_labels": [
+        "蜂类生物"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Regulatory frameworks for pesticides inadequately capture real-world exposure and impacts on pollinators and other non-target species, contributing to widespread ecological harm. Despite advances in characterising pesticide 'risk' across landsc\\apes, these ind...",
+      "key_points": [
+        "发表于 Nature Communications（CNS及子刊），发表日期 2026-12-21。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Jessica Knapp（Lund University，h-index=16，总被引 1071）长期深耕相关领域，代表作包括：《Pesticide use negatively affects bumble bees across European landscapes》(Nature, 2023)；《Ecological traits interact with landscape context to determine bees’ pesticide risk》(Nature Ecology & Evolution, 2023)。 第一作者 Jessica Knapp（Lund University，h-index=16，总被引 1071）长期深耕相关领域，代表作包括：《Pesticide use negatively affects bumble bees across European landscapes》(Nature, 2023)；《Ecological traits interact with landscape context to determine bees’ pesticide risk》(Nature Ecology & Evolution, 2023)。",
+      "authors_preview": "Jessica Knapp, Charlie Nicholson, Maj Rundlöf",
       "first_author": {
-        "name": "Demo Author A",
-        "institution": "Institute of Apicultural Research",
-        "h_index": 14,
-        "cited_by_count": 920,
+        "name": "Jessica Knapp",
+        "institution": "Lund University",
+        "h_index": 16,
+        "cited_by_count": 1071,
         "is_established": true
       },
       "corresponding_author": {
-        "name": "Senior PI C",
-        "institution": "University of Lausanne",
-        "h_index": 48,
-        "cited_by_count": 11200,
+        "name": "Jessica Knapp",
+        "institution": "Lund University",
+        "h_index": 16,
+        "cited_by_count": 1071,
         "is_established": true
       },
-      "source_api": "Preview"
+      "source_api": "PubMed+OpenAlex"
     },
     {
-      "id": "demo-02",
-      "doi": "10.1016/demo-bee-products",
-      "url": "https://www.sciencedirect.com/journal/food-chemistry",
-      "title_en": "[Demo Preview] Multi-omics characterization of polyphenolic bioactives in poplar-type propolis and their gut barrier protection",
-      "title_zh": "【界面预览示例】杨树型蜂胶多酚活性成分的多组学表征及其肠道屏障保护机制",
-      "journal": "Food Chemistry",
-      "journal_tier": "JCR 1区",
-      "publication_date": "2026-12-26",
-      "categories": ["bee_products"],
-      "category_labels": ["蜂产品"],
-      "one_sentence_takeaway": "用于演示「蜂产品」标签与「JCR 1区」绿色徽章的排版效果，可点击上方筛选栏测试按领域和期刊等级过滤。",
-      "key_points": [
-        "研究背景与方法：结合 LC-MS/MS 非靶向代谢组学与体内外肠道屏障模型，解析蜂胶关键黄酮与酚酸组分。",
-        "关键实验结果：明确主要活性单体在调控紧密连接蛋白与抑制炎症通路中的协同效应。",
-        "学术或应用价值：为蜂胶品质标准化评价及功能食品开发提供靶点依据。"
+      "id": "2026-12-28-02",
+      "doi": "10.1007/s11356-020-12318-2",
+      "url": "https://doi.org/10.1007/s11356-020-12318-2",
+      "title_en": "Pesticide residues in daily bee pollen samples (April–July) from an intensive agricultural region in Southern Germany",
+      "title_zh": "Pesticide residues in daily bee pollen samples (April–July) from an intensive agricultural region in Southern Germany",
+      "journal": "Environmental Science and Pollution Research",
+      "journal_tier": "JCR 1区 (指标达标)",
+      "publication_date": "2021-01-11",
+      "categories": [
+        "bee_biology",
+        "bee_products",
+        "social_insects"
       ],
-      "author_lineage": "【作者脉络展示样式】通讯作者团队长期深耕蜂胶、蜂王浆等蜂产品活性成分解析与质量控制，此前在 Food Chemistry 与 JAFC 发表多篇高被引研究。",
-      "authors_preview": "Demo Author D, Demo Author E, Senior PI F",
+      "category_labels": [
+        "蜂类生物",
+        "蜂产品",
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Insect-pollinated plants are essential for honey bees to feed their brood. In agricultural landscapes, honey bees and other pollinators are often exposed to pesticides used for cultivation. In order to gain more insight into the fluctuation of pesticide loads,...",
+      "key_points": [
+        "发表于 Environmental Science and Pollution Research（JCR 1区 (指标达标)），发表日期 2021-01-11。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "详见 OpenAlex 作者档案（配置大模型 Key 后将自动提炼研究脉络）。",
+      "authors_preview": "Carolin Friedle, Klaus Wallner, Peter Rosenkranz, Dieter Martens, Walter Vetter",
       "first_author": {
-        "name": "Demo Author D",
-        "institution": "College of Animal Sciences",
-        "h_index": 9,
-        "cited_by_count": 410,
+        "name": "Carolin Friedle",
+        "institution": "University of Hohenheim",
+        "h_index": 3,
+        "cited_by_count": 132,
         "is_established": false
       },
       "corresponding_author": {
-        "name": "Senior PI F",
-        "institution": "Zhejiang University",
-        "h_index": 36,
-        "cited_by_count": 6400,
-        "is_established": true
+        "name": "Carolin Friedle",
+        "institution": "University of Hohenheim",
+        "h_index": 3,
+        "cited_by_count": 132,
+        "is_established": false
       },
-      "source_api": "Preview"
+      "source_api": "PubMed+OpenAlex"
     },
     {
-      "id": "demo-03",
-      "doi": "10.1073/demo-social-insects",
-      "url": "https://www.pnas.org/",
-      "title_en": "[Demo Preview] Epigenetic regulation of caste differentiation and division of labor across eusocial insects",
-      "title_zh": "【界面预览示例】真社会性昆虫级型分化与劳动分工的表观遗传调控机制",
-      "journal": "PNAS",
+      "id": "2026-12-28-03",
+      "doi": "10.1126/science.aaa1190",
+      "url": "https://doi.org/10.1126/science.aaa1190",
+      "title_en": "Country-specific effects of neonicotinoid pesticides on honey bees and wild bees",
+      "title_zh": "Country-specific effects of neonicotinoid pesticides on honey bees and wild bees",
+      "journal": "Science",
+      "journal_tier": "CNS及子刊",
+      "publication_date": "2017-06-30",
+      "categories": [
+        "bee_biology"
+      ],
+      "category_labels": [
+        "蜂类生物"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Neonicotinoid seed dressings have caused concern world-wide. We use large field experiments to assess the effects of neonicotinoid-treated crops on three bee species across three countries (Hungary, Germany, and the United Kingdom). Winter-sown oilseed rape wa...",
+      "key_points": [
+        "发表于 Science（CNS及子刊），发表日期 2017-06-30。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Ben Alex Woodcock（Natural Environment Research Council，h-index=58，总被引 17145）长期深耕相关领域，代表作包括：《Biodiversity and Resilience of Ecosystem Functions》(Trends in Ecology & Evolution, 2015)；《Country-specific effects of neonicotinoid pesticides on honey bees and wild bees》(Science, 2017)。 第一作者 Ben Alex Woodcock（Natural Environment Research Council，h-index=58，总被引 17145）长期深耕相关领域，代表作包括：《Biodiversity and Resilience of Ecosystem Functions》(Trends in Ecology & Evolution, 2015)；《Country-specific effects of neonicotinoid pesticides on honey bees and wild bees》(Science, 2017)。",
+      "authors_preview": "Ben Alex Woodcock, James M. R. Bullock, Richard F. Shore, Matthew S. Heard, M. Glória Pereira, John W. Redhead et al.",
+      "first_author": {
+        "name": "Ben Alex Woodcock",
+        "institution": "Natural Environment Research Council",
+        "h_index": 58,
+        "cited_by_count": 17145,
+        "is_established": true
+      },
+      "corresponding_author": {
+        "name": "Ben Alex Woodcock",
+        "institution": "Natural Environment Research Council",
+        "h_index": 58,
+        "cited_by_count": 17145,
+        "is_established": true
+      },
+      "source_api": "PubMed+OpenAlex"
+    },
+    {
+      "id": "2026-12-28-04",
+      "doi": "10.1038/ncomms12459",
+      "url": "https://doi.org/10.1038/ncomms12459",
+      "title_en": "Impacts of neonicotinoid use on long-term population changes in wild bees in England",
+      "title_zh": "Impacts of neonicotinoid use on long-term population changes in wild bees in England",
+      "journal": "Nature Communications",
+      "journal_tier": "CNS及子刊",
+      "publication_date": "2016-08-16",
+      "categories": [
+        "bee_biology"
+      ],
+      "category_labels": [
+        "蜂类生物"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Wild bee declines have been ascribed in part to neonicotinoid insecticides. While short-term laboratory studies on commercially bred species (principally honeybees and bumblebees) have identified sub-lethal effects, there is no strong evidence linking these in...",
+      "key_points": [
+        "发表于 Nature Communications（CNS及子刊），发表日期 2016-08-16。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Ben Alex Woodcock（UK Centre for Ecology & Hydrology，h-index=58，总被引 17145）长期深耕相关领域，代表作包括：《Biodiversity and Resilience of Ecosystem Functions》(Trends in Ecology & Evolution, 2015)；《Country-specific effects of neonicotinoid pesticides on honey bees and wild bees》(Science, 2017)。 第一作者 Ben Alex Woodcock（UK Centre for Ecology & Hydrology，h-index=58，总被引 17145）长期深耕相关领域，代表作包括：《Biodiversity and Resilience of Ecosystem Functions》(Trends in Ecology & Evolution, 2015)；《Country-specific effects of neonicotinoid pesticides on honey bees and wild bees》(Science, 2017)。",
+      "authors_preview": "Ben Alex Woodcock, Nick J. B. Isaac, James M. R. Bullock, David B. Roy, David G. Garthwaite, Andrew Crowe et al.",
+      "first_author": {
+        "name": "Ben Alex Woodcock",
+        "institution": "UK Centre for Ecology & Hydrology",
+        "h_index": 58,
+        "cited_by_count": 17145,
+        "is_established": true
+      },
+      "corresponding_author": {
+        "name": "Ben Alex Woodcock",
+        "institution": "UK Centre for Ecology & Hydrology",
+        "h_index": 58,
+        "cited_by_count": 17145,
+        "is_established": true
+      },
+      "source_api": "PubMed+OpenAlex"
+    },
+    {
+      "id": "2026-12-28-05",
+      "doi": "10.1080/00218839.2026.2778254",
+      "url": "https://doi.org/10.1080/00218839.2026.2778254",
+      "title_en": "Small hive beetle opportunistically acquiring food during trophallactic feeding between two honey bee workers",
+      "title_zh": "Small hive beetle opportunistically acquiring food during trophallactic feeding between two honey bee workers",
+      "journal": "Journal of Apicultural Research",
       "journal_tier": "JCR 1区",
+      "publication_date": "2026-12-22",
+      "categories": [
+        "bee_biology",
+        "social_insects"
+      ],
+      "category_labels": [
+        "蜂类生物",
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Small hive beetles (SHBs), Aethina tumida, are parasites of honey bee, Apis mellifera, colonies and can introduce trophallactic feeding in host workers. Two SHBs can also obtain food from one host bee at the same time. However, to the best of the author’s know...",
+      "key_points": [
+        "发表于 Journal of Apicultural Research（JCR 1区），发表日期 2026-12-22。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Peter Neumann（University of Bern，h-index=30，总被引 2782）长期深耕相关领域，代表作包括：《On the structure of standard wreath products of groups》(Mathematische Zeitschrift, 1964)；《Subgroups of Infinite Symmetric Groups》(Journal of the London Mathematical Society, 1990)。 第一作者 Peter Neumann（University of Bern，h-index=30，总被引 2782）长期深耕相关领域，代表作包括：《On the structure of standard wreath products of groups》(Mathematische Zeitschrift, 1964)；《Subgroups of Infinite Symmetric Groups》(Journal of the London Mathematical Society, 1990)。",
+      "authors_preview": "Peter Neumann",
+      "first_author": {
+        "name": "Peter Neumann",
+        "institution": "University of Bern",
+        "h_index": 30,
+        "cited_by_count": 2782,
+        "is_established": true
+      },
+      "corresponding_author": {
+        "name": "Peter Neumann",
+        "institution": "University of Bern",
+        "h_index": 30,
+        "cited_by_count": 2782,
+        "is_established": true
+      },
+      "source_api": "OpenAlex"
+    },
+    {
+      "id": "2026-12-28-06",
+      "doi": "10.1002/ecy.70652",
+      "url": "https://doi.org/10.1002/ecy.70652",
+      "title_en": "Parasitism‐induced changes to bumble bee foraging can drive evolution of phytochemical phenotype in a forage plant",
+      "title_zh": "Parasitism‐induced changes to bumble bee foraging can drive evolution of phytochemical phenotype in a forage plant",
+      "journal": "Ecology",
+      "journal_tier": "JCR 1区",
+      "publication_date": "2026-12-18",
+      "categories": [
+        "bee_biology",
+        "social_insects"
+      ],
+      "category_labels": [
+        "蜂类生物",
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Parasites can cause both nonadaptive and adaptive changes to host behavior. While it is well established that nonadaptive changes (e.g., altered foraging rate) can impact lower trophic levels, the consequences of adaptive host responses like self-medication on...",
+      "key_points": [
+        "发表于 Ecology（JCR 1区），发表日期 2026-12-18。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Gordon M. Fitch（York University，h-index=12，总被引 542）长期深耕相关领域，代表作包括：《Big city Bombus: using natural history and land-use history to find significant environmental drivers in bumble-bee declines in urban development》(Royal Society Open Science, 2017)；《Does urbanization favour exotic bee species? Implications for the conservation of native bees in cities》(Biology Letters, 2019)。 第一作者 Gordon M. Fitch（York University，h-index=12，总被引 542）长期深耕相关领域，代表作包括：《Big city Bombus: using natural history and land-use history to find significant environmental drivers in bumble-bee declines in urban development》(Royal Society Open Science, 2017)；《Does urbanization favour exotic bee species? Implications for the conservation of native bees in cities》(Biology Letters, 2019)。",
+      "authors_preview": "Gordon M. Fitch, Brooke Donzelli, Rebecca E. Irwin, Ken Keefover‐Ring, Lynn S. Adler",
+      "first_author": {
+        "name": "Gordon M. Fitch",
+        "institution": "York University",
+        "h_index": 12,
+        "cited_by_count": 542,
+        "is_established": true
+      },
+      "corresponding_author": {
+        "name": "Gordon M. Fitch",
+        "institution": "York University",
+        "h_index": 12,
+        "cited_by_count": 542,
+        "is_established": true
+      },
+      "source_api": "OpenAlex"
+    },
+    {
+      "id": "2026-12-28-07",
+      "doi": "10.1111/1365-2745.70546",
+      "url": "https://doi.org/10.1111/1365-2745.70546",
+      "title_en": "Incorporating multiple sampling methodologies in characterising plant interactions reveals overlooked foraging diversity for a wild bumblebee",
+      "title_zh": "Incorporating multiple sampling methodologies in characterising plant interactions reveals overlooked foraging diversity for a wild bumblebee",
+      "journal": "Journal of Ecology",
+      "journal_tier": "JCR 1区 (指标达标)",
       "publication_date": "2026-12-25",
-      "categories": ["social_insects", "bee_biology"],
-      "category_labels": ["社会性昆虫", "蜂类生物"],
-      "one_sentence_takeaway": "用于演示跨领域多标签（「社会性昆虫」+「蜂类生物」）与「待精读收藏」功能，你可以点击右下角星标测试本地收藏。",
-      "key_points": [
-        "研究背景与方法：比较蜜蜂、蚂蚁与白蚁在级型发育关键窗口期的单细胞转录组与染色质可及性图谱。",
-        "关键实验结果：鉴定出一组在多个独立起源的社会性昆虫谱系中高度保守的神经内分泌调控模块。",
-        "学术或应用价值：揭示真社会性趋同演化的分子基础，连接行为生态与发育生物学。"
+      "categories": [
+        "bee_biology",
+        "social_insects"
       ],
-      "author_lineage": "【作者脉络展示样式】通讯作者长期聚焦社会性昆虫基因组演化与级型分化机制，在 PNAS、Current Biology 及 Annual Review of Entomology 等期刊持续产出系统性成果。",
-      "authors_preview": "Demo Author G, Senior PI H",
+      "category_labels": [
+        "蜂类生物",
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Plant–pollinator interaction networks are shaped as much by the methods used to construct them as by the ecology they describe. Most networks rely on a single methodology—typically field observation of floral visitation —capturing only one functional outcome o...",
+      "key_points": [
+        "发表于 Journal of Ecology（JCR 1区 (指标达标)），发表日期 2026-12-25。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "详见 OpenAlex 作者档案（配置大模型 Key 后将自动提炼研究脉络）。",
+      "authors_preview": "Christian Gostout, Luis Javier Chueca, Jon Poza, Xabier Salgado-Irazabal, Estefanía Tobajas, Jennifer Rose et al.",
       "first_author": {
-        "name": "Demo Author G",
-        "institution": "Rockefeller University",
-        "h_index": 11,
-        "cited_by_count": 580,
+        "name": "Christian Gostout",
+        "institution": "Basque Centre for Climate Change",
+        "h_index": 1,
+        "cited_by_count": 1,
         "is_established": false
       },
       "corresponding_author": {
-        "name": "Senior PI H",
-        "institution": "Rockefeller University",
-        "h_index": 52,
-        "cited_by_count": 14800,
+        "name": "Christian Gostout",
+        "institution": "Basque Centre for Climate Change",
+        "h_index": 1,
+        "cited_by_count": 1,
+        "is_established": false
+      },
+      "source_api": "OpenAlex"
+    },
+    {
+      "id": "2026-12-28-08",
+      "doi": "10.1093/aob/mcag402",
+      "url": "https://doi.org/10.1093/aob/mcag402",
+      "title_en": "Pollinator identity shapes offspring quantity, relatedness, and lifetime fitness in two California annuals (Clarkia)",
+      "title_zh": "Pollinator identity shapes offspring quantity, relatedness, and lifetime fitness in two California annuals (Clarkia)",
+      "journal": "Annals of Botany",
+      "journal_tier": "JCR 1区 (指标达标)",
+      "publication_date": "2026-12-22",
+      "categories": [
+        "bee_biology",
+        "social_insects"
+      ],
+      "category_labels": [
+        "蜂类生物",
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）BACKGROUND AND AIMS: Pollinators drive selection on floral traits through their effects on plant fitness. Traditionally, pollinator effectiveness is assessed through visitation frequency and per-visit pollen deposition or seed set. However, pollinators also ma...",
+      "key_points": [
+        "发表于 Annals of Botany（JCR 1区 (指标达标)），发表日期 2026-12-22。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Kathleen M. Kay（University of California, Santa Cruz，h-index=30，总被引 2978）长期深耕相关领域，代表作包括：《The Role of Animal Pollination in Plant Speciation: Integrating Ecology, Geography, and Genetics》(Annual Review of Ecology, Evolution, and Systematics, 2009)；《A survey of nuclear ribosomal internal transcribed spacer substitution rates across angiosperms: an approximate molecular clock with life history effects.》(BMC Evolutionary Biology, 2006)。 第一作者 Kathleen M. Kay（University of California, Santa Cruz，h-index=30，总被引 2978）长期深耕相关领域，代表作包括：《The Role of Animal Pollination in Plant Speciation: Integrating Ecology, Geography, and Genetics》(Annual Review of Ecology, Evolution, and Systematics, 2009)；《A survey of nuclear ribosomal internal transcribed spacer substitution rates across angiosperms: an approximate molecular clock with life history effects.》(BMC Evolutionary Biology, 2006)。",
+      "authors_preview": "Kathleen M. Kay, Zoe Diaz‐Martin, Shelley A. Sianta, Anita Cisternas‐Fuentes, Jeremie Benjamin Fant",
+      "first_author": {
+        "name": "Kathleen M. Kay",
+        "institution": "University of California, Santa Cruz",
+        "h_index": 30,
+        "cited_by_count": 2978,
         "is_established": true
       },
-      "source_api": "Preview"
+      "corresponding_author": {
+        "name": "Kathleen M. Kay",
+        "institution": "University of California, Santa Cruz",
+        "h_index": 30,
+        "cited_by_count": 2978,
+        "is_established": true
+      },
+      "source_api": "PubMed+OpenAlex"
+    },
+    {
+      "id": "2026-12-28-09",
+      "doi": "10.1016/j.anbehav.2026.123802",
+      "url": "https://doi.org/10.1016/j.anbehav.2026.123802",
+      "title_en": "Parental care and mate desertion in raptors: the case of the European honey buzzard, Pernis apivorus",
+      "title_zh": "Parental care and mate desertion in raptors: the case of the European honey buzzard, Pernis apivorus",
+      "journal": "Animal Behaviour",
+      "journal_tier": "JCR 1区",
+      "publication_date": "2026-12-24",
+      "categories": [
+        "social_insects"
+      ],
+      "category_labels": [
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）There are two main strategies regarding biparental care systems in birds: sex-biased task specialization and task-sharing behaviour. However, factors determining these behaviours are not well known. In raptors, prey handling time is thought to be a critical fa...",
+      "key_points": [
+        "发表于 Animal Behaviour（JCR 1区），发表日期 2026-12-24。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Salvador Rebollo（Universidad de Alcalá，h-index=27，总被引 2461）长期深耕相关领域，代表作包括：《Global distribution of earthworm diversity》(Science, 2019)；《Change in dominance determines herbivore effects on plant biodiversity》(Nature Ecology & Evolution, 2018)。 第一作者 Salvador Rebollo（Universidad de Alcalá，h-index=27，总被引 2461）长期深耕相关领域，代表作包括：《Global distribution of earthworm diversity》(Science, 2019)；《Change in dominance determines herbivore effects on plant biodiversity》(Nature Ecology & Evolution, 2018)。",
+      "authors_preview": "Salvador Rebollo, Luisa M. Díaz‐Aranda, José Manuel Fernández‐Pereira, Jorge A. Martín‐Ávila",
+      "first_author": {
+        "name": "Salvador Rebollo",
+        "institution": "Universidad de Alcalá",
+        "h_index": 27,
+        "cited_by_count": 2461,
+        "is_established": true
+      },
+      "corresponding_author": {
+        "name": "Salvador Rebollo",
+        "institution": "Universidad de Alcalá",
+        "h_index": 27,
+        "cited_by_count": 2461,
+        "is_established": true
+      },
+      "source_api": "OpenAlex"
+    },
+    {
+      "id": "2026-12-28-10",
+      "doi": "10.1111/icad.70169",
+      "url": "https://doi.org/10.1111/icad.70169",
+      "title_en": "Neonicotinoid contamination does not impact bee nesting, abundance or richness in Conservation Reserve Program pollinator habitats (CP42)",
+      "title_zh": "Neonicotinoid contamination does not impact bee nesting, abundance or richness in Conservation Reserve Program pollinator habitats (CP42)",
+      "journal": "Insect Conservation and Diversity",
+      "journal_tier": "JCR 1区",
+      "publication_date": "2026-12-23",
+      "categories": [
+        "social_insects"
+      ],
+      "category_labels": [
+        "社会性昆虫"
+      ],
+      "one_sentence_takeaway": "（未配置大模型 API Key，当前展示英文摘要节选）Increasing conservation habitat is critical for reducing global pollinator declines and is particularly needed in agroecosystems where multiple threats coalesce. The USDA currently administers the Conservation Reserve Program (CRP) pollinator habitat practice ...",
+      "key_points": [
+        "发表于 Insect Conservation and Diversity（JCR 1区），发表日期 2026-12-23。",
+        "请在 GitHub Secrets 中配置 GEMINI_API_KEY 或 OPENAI_API_KEY 以启用自动中文精炼。"
+      ],
+      "author_lineage": "通讯作者 Alexandra Harmon‐Threatt（University of Illinois Urbana-Champaign，h-index=22，总被引 1546）长期深耕相关领域，代表作包括：《Influence of Nesting Characteristics on Health of Wild Bee Communities》(Annual Review of Entomology, 2020)；《Prairie restorations and bees: The potential ability of seed mixes to foster native bee communities》(Basic and Applied Ecology, 2014)。 第一作者 Alexandra Harmon‐Threatt（University of Illinois Urbana-Champaign，h-index=22，总被引 1546）长期深耕相关领域，代表作包括：《Influence of Nesting Characteristics on Health of Wild Bee Communities》(Annual Review of Entomology, 2020)；《Prairie restorations and bees: The potential ability of seed mixes to foster native bee communities》(Basic and Applied Ecology, 2014)。",
+      "authors_preview": "Alexandra Harmon‐Threatt, Ryan J. Leonard, Morgan Mackert, Shih‐Huai Cheng, Anthony C. Yannarell",
+      "first_author": {
+        "name": "Alexandra Harmon‐Threatt",
+        "institution": "University of Illinois Urbana-Champaign",
+        "h_index": 22,
+        "cited_by_count": 1546,
+        "is_established": true
+      },
+      "corresponding_author": {
+        "name": "Alexandra Harmon‐Threatt",
+        "institution": "University of Illinois Urbana-Champaign",
+        "h_index": 22,
+        "cited_by_count": 1546,
+        "is_established": true
+      },
+      "source_api": "OpenAlex"
     }
   ]
-}
-;
+};
