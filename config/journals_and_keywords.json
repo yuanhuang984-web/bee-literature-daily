@@ -1,10 +1,20 @@
 {
-  "daily_min_papers": 5,
-  "daily_max_papers": 10,
-  "lookback_days": 14,
-  "fallback_lookback_days": 30,
+  "daily_min_papers": 10,
+  "daily_max_papers": 15,
+  "fresh_window_days": 2,
   "min_journal_2yr_citedness": 3.8,
   "min_journal_h_index": 55,
+  "cns_bee_backfill_queries": [
+    "\"honey bee\" OR \"Apis mellifera\" OR \"Apis cerana\"",
+    "\"bumblebee\" OR \"Bombus\" OR \"stingless bee\" OR \"solitary bee\" OR \"honeybee\"",
+    "\"bee pollination\" OR \"bee colony\" OR \"bee gut\" OR \"royal jelly\" OR \"propolis\""
+  ],
+  "cns_bee_required_keywords": [
+    "honey bee", "honeybee", "apis mellifera", "apis cerana", "apis dorsata", "apis florea",
+    "bumblebee", "bumble bee", "bombus", "stingless bee", "meliponini", "solitary bee",
+    "osmia", "megachile", "xylocopa", "varroa", "bee colony", "bee gut", "bee pollination",
+    "waggle dance", "propolis", "royal jelly", "bee venom", "melittin", "bee pollen"
+  ],
   "categories": {
     "bee_biology": {
       "label": "蜂类生物",
