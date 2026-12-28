@@ -210,6 +210,22 @@
       color: var(--q1-text);
       border-color: var(--q1-border);
     }
+    .pick-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .pick-fresh {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .pick-classic {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
     .journal-name {
       font-weight: 700;
       font-size: 0.9rem;
@@ -423,9 +439,11 @@
         </div>
 
         <div class="filter-group" id="tierFilters">
-          <span class="filter-label">⭐ 等级</span>
+          <span class="filter-label">⭐ 筛选</span>
           <button class="pill active" data-tier="all">全部</button>
-          <button class="pill" data-tier="cns">仅 CNS 及子刊</button>
+          <button class="pill" data-tier="fresh">🆕 今日最新</button>
+          <button class="pill" data-tier="classic">🏛️ CNS 蜂学回顾</button>
+          <button class="pill" data-tier="cns">仅 CNS</button>
           <button class="pill" data-tier="q1">仅 JCR 1区</button>
           <button class="pill" data-tier="bookmarked">📌 待精读 (<span id="bookmarkCount">0</span>)</button>
         </div>
@@ -539,6 +557,12 @@
         if (state.category !== "all" && !(p.categories || []).includes(state.category)) {
           return false;
         }
+        if (state.tier === "fresh" && p.pick_type === "cns_classic") {
+          return false;
+        }
+        if (state.tier === "classic" && p.pick_type !== "cns_classic") {
+          return false;
+        }
         if (state.tier === "cns" && !(p.journal_tier || "").includes("CNS")) {
           return false;
         }
@@ -570,6 +594,10 @@
       listEl.innerHTML = filtered.map((p) => {
         const isCns = (p.journal_tier || "").includes("CNS");
         const tierClass = isCns ? "tier-cns" : "tier-q1";
+        const isClassic = p.pick_type === "cns_classic";
+        const pickBadgeHtml = p.pick_label
+          ? `<span class="pick-badge ${isClassic ? "pick-classic" : "pick-fresh"}">${escapeHtml(p.pick_label)}</span>`
+          : "";
         const isSaved = state.bookmarks.has(p.doi);
         const catTags = (p.category_labels || [])
           .map((lbl) => `<span class="cat-tag">${escapeHtml(lbl)}</span>`)
@@ -581,6 +609,7 @@
         return `
           <article class="card">
             <div class="card-top">
+              ${pickBadgeHtml}
               <span class="tier-badge ${tierClass}">${escapeHtml(p.journal_tier)}</span>
               <span class="journal-name">${escapeHtml(p.journal)}</span>
               <span class="pub-date">· ${escapeHtml(p.publication_date)}</span>
