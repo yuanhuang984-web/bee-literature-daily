@@ -291,6 +291,38 @@
       margin-bottom: 6px;
     }
 
+    /* CNS Deep-Dive 5-Module Layout */
+    .deep-dive-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .dd-block {
+      background: #fcfcfb;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.93rem;
+      color: #1f2937;
+    }
+    .dd-block-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e293b;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dd-story {
+      background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+      border: 1px solid #c4b5fd;
+    }
+    .dd-story .dd-block-title {
+      color: #5b21b6;
+    }
+
     /* Author Box */
     .author-box {
       background: var(--author-bg);
@@ -442,7 +474,7 @@
           <span class="filter-label">⭐ 筛选</span>
           <button class="pill active" data-tier="all">全部</button>
           <button class="pill" data-tier="fresh">🆕 今日最新</button>
-          <button class="pill" data-tier="classic">🏛️ CNS 蜂学回顾</button>
+          <button class="pill" data-tier="classic">🏛️ CNS 深度精读</button>
           <button class="pill" data-tier="cns">仅 CNS</button>
           <button class="pill" data-tier="q1">仅 JCR 1区</button>
           <button class="pill" data-tier="bookmarked">📌 待精读 (<span id="bookmarkCount">0</span>)</button>
@@ -557,10 +589,10 @@
         if (state.category !== "all" && !(p.categories || []).includes(state.category)) {
           return false;
         }
-        if (state.tier === "fresh" && p.pick_type === "cns_classic") {
+        if (state.tier === "fresh" && (p.pick_type === "cns_classic" || p.pick_type === "cns_deep_dive")) {
           return false;
         }
-        if (state.tier === "classic" && p.pick_type !== "cns_classic") {
+        if (state.tier === "classic" && p.pick_type !== "cns_classic" && p.pick_type !== "cns_deep_dive") {
           return false;
         }
         if (state.tier === "cns" && !(p.journal_tier || "").includes("CNS")) {
@@ -594,17 +626,53 @@
       listEl.innerHTML = filtered.map((p) => {
         const isCns = (p.journal_tier || "").includes("CNS");
         const tierClass = isCns ? "tier-cns" : "tier-q1";
-        const isClassic = p.pick_type === "cns_classic";
+        const isDeepDive = p.pick_type === "cns_deep_dive" || p.pick_type === "cns_classic";
         const pickBadgeHtml = p.pick_label
-          ? `<span class="pick-badge ${isClassic ? "pick-classic" : "pick-fresh"}">${escapeHtml(p.pick_label)}</span>`
+          ? `<span class="pick-badge ${isDeepDive ? "pick-classic" : "pick-fresh"}">${escapeHtml(p.pick_label)}</span>`
           : "";
         const isSaved = state.bookmarks.has(p.doi);
         const catTags = (p.category_labels || [])
           .map((lbl) => `<span class="cat-tag">${escapeHtml(lbl)}</span>`)
           .join("");
-        const keyPointsHtml = (p.key_points || [])
-          .map((kp) => `<li>${escapeHtml(kp)}</li>`)
-          .join("");
+
+        let bodyHtml = "";
+        if (p.deep_dive && p.deep_dive.background_and_question) {
+          const dd = p.deep_dive;
+          bodyHtml = `
+            <div class="deep-dive-wrap">
+              <div class="dd-block">
+                <div class="dd-block-title">🎯 1. 背景与科学问题的提出</div>
+                <div>${escapeHtml(dd.background_and_question)}</div>
+              </div>
+              <div class="dd-block">
+                <div class="dd-block-title">🔬 2. 研究思路与方法</div>
+                <div>${escapeHtml(dd.approach_and_methods)}</div>
+              </div>
+              <div class="dd-block">
+                <div class="dd-block-title">📊 3. 重要结果与核心结论</div>
+                <div>${escapeHtml(dd.results_and_conclusions)}</div>
+              </div>
+              <div class="dd-block">
+                <div class="dd-block-title">🌟 4. 研究的意义与启示</div>
+                <div>${escapeHtml(dd.significance)}</div>
+              </div>
+              <div class="dd-block dd-story">
+                <div class="dd-block-title">✨ 5. 顶刊构思与讲故事拆解（Storytelling）</div>
+                <div>${escapeHtml(dd.storytelling_breakdown)}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          const keyPointsHtml = (p.key_points || [])
+            .map((kp) => `<li>${escapeHtml(kp)}</li>`)
+            .join("");
+          bodyHtml = `
+            <div class="section-title">核心要点</div>
+            <ul class="keypoints">${keyPointsHtml}</ul>
+          `;
+        }
+
+        const citedBadge = p.cited_by_count > 0 ? `<span class="pub-date">· 被引 ${p.cited_by_count}</span>` : "";
 
         return `
           <article class="card">
@@ -613,6 +681,7 @@
               <span class="tier-badge ${tierClass}">${escapeHtml(p.journal_tier)}</span>
               <span class="journal-name">${escapeHtml(p.journal)}</span>
               <span class="pub-date">· ${escapeHtml(p.publication_date)}</span>
+              ${citedBadge}
               <span class="spacer"></span>
               ${catTags}
             </div>
@@ -624,8 +693,7 @@
               <strong>💡 一句话结论：</strong>${escapeHtml(p.one_sentence_takeaway)}
             </div>
 
-            <div class="section-title">核心要点</div>
-            <ul class="keypoints">${keyPointsHtml}</ul>
+            ${bodyHtml}
 
             <div class="author-box">
               <div class="author-grid">
@@ -718,3 +786,4 @@
   </script>
 </body>
 </html>
+
