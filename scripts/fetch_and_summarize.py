@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """
 Daily Literature Pipeline for Bee Biology, Bee Products, and Social Insects.
-- Stage 1 (Fresh Online): Papers published online in the last ~24-48h (covering yesterday 08:30 to today 08:30 CST)
-  from CNS & sub-journals + JCR Q1 journals across Bee Biology, Bee Products, and Social Insects.
-  Strictly validates publication_date so old papers never leak into the fresh feed.
-- Stage 2 (CNS Bee Classics Backfill): If fewer than daily_min_papers (10) fresh papers exist,
-  backfills unseen high-impact Bee papers previously published in CNS & sub-journals.
-- Strict Deduplication: Tracks both normalized DOI and normalized title in data/seen_dois.json.
-- Author Lineage: Fetches verified h-index, citations, and top-cited works from OpenAlex Author API.
-- Summarization: Google Gemini API (default gemini-3.5-flash-lite) or OpenAI / OpenAI-compatible API.
+- Stage 1 (Fresh Online): Broad bee + bee products + social insects papers published online recently
+  (fresh_window_days=4 to cover yesterday 08:30 -> today 08:30 CST + database indexing delay),
+  filtered for CNS & sub-journals + JCR Q1 journals, strictly deduplicated against seen_dois.json.
+- Stage 2 (CNS Deep-Dive Mode): If NO fresh papers were published/indexed today (fresh_count == 0),
+  automatically selects 2 unseen papers from CNS & flagship sub-journals (queried directly via OpenAlex ISSN filter)
+  and generates an in-depth 5-part breakdown:
+    1) Background & Scientific Question
+    2) Research Approach & Methodology
+    3) Key Results & Conclusions
+    4) Scientific Significance
+    5) CNS Conception & Storytelling Breakdown
+  plus verified first/corresponding author research lineage.
 """
 
 from __future__ import annotations
@@ -34,7 +38,7 @@ OPENALEX_BASE = "https://api.openalex.org"
 PUBMED_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
-USER_AGENT = "BeeLitDaily/1.2 (https://github.com/; mailto:research-digest@example.com)"
+USER_AGENT = "BeeLitDaily/1.3 (https://github.com/; mailto:research-digest@example.com)"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": USER_AGENT})
 
@@ -45,16 +49,12 @@ def load_config() -> Dict[str, Any]:
 
 
 def load_seen_registry() -> Dict[str, Any]:
-    """
-    Supports both legacy flat {doi: date} format and upgraded {"dois": {...}, "titles": {...}} format.
-    """
     if not ARCHIVE_INDEX_PATH.exists():
         return {"dois": {}, "titles": {}}
     raw = json.loads(ARCHIVE_INDEX_PATH.read_text(encoding="utf-8"))
     if isinstance(raw, dict) and "dois" in raw and isinstance(raw["dois"], dict):
         raw.setdefault("titles", {})
         return raw
-    # Upgrade legacy flat dict
     return {"dois": raw if isinstance(raw, dict) else {}, "titles": {}}
 
 
@@ -116,16 +116,23 @@ def reconstruct_abstract(inverted_index: Optional[Dict[str, List[int]]]) -> str:
 
 
 def safe_get_json(url: str, params: Optional[Dict[str, Any]] = None, retries: int = 3) -> Optional[Dict[str, Any]]:
+    req_params = dict(params or {})
+    if url.startswith(OPENALEX_BASE):
+        oa_key = os.environ.get("OPENALEX_API_KEY", "").strip()
+        if oa_key and "api_key" not in req_params:
+            req_params["api_key"] = oa_key
     for attempt in range(retries):
         try:
-            resp = SESSION.get(url, params=params, timeout=30)
+            resp = SESSION.get(url, params=req_params, timeout=30)
             if resp.status_code == 200:
                 return resp.json()
             if resp.status_code in (429, 500, 502, 503, 504):
                 time.sleep(2 ** attempt)
                 continue
+            print(f"[WARN] GET {url} returned {resp.status_code}: {resp.text[:200]}", file=sys.stderr)
             return None
-        except requests.RequestException:
+        except requests.RequestException as e:
+            print(f"[WARN] GET {url} error: {e}", file=sys.stderr)
             time.sleep(2 ** attempt)
     return None
 
@@ -153,16 +160,10 @@ def classify_journal(
 
     citedness = float(source_metrics.get("2yr_mean_citedness") or 0)
     h_index = int(source_metrics.get("h_index") or 0)
-    if citedness >= cfg.get("min_journal_2yr_citedness", 3.8) and h_index >= cfg.get("min_journal_h_index", 55):
+    if citedness >= cfg.get("min_journal_2yr_citedness", 3.0) and h_index >= cfg.get("min_journal_h_index", 40):
         return "JCR 1区 (指标达标)", 24
 
     return None, 0
-
-
-def is_cns_journal(journal_name: str, cfg: Dict[str, Any]) -> bool:
-    norm = normalize_journal_name(journal_name)
-    cns_set = {normalize_journal_name(j) for j in cfg.get("cns_journals", [])}
-    return norm in cns_set
 
 
 def fetch_source_metrics(source_id: str, cache: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
@@ -181,7 +182,7 @@ def fetch_source_metrics(source_id: str, cache: Dict[str, Dict[str, Any]]) -> Di
             "works_count": data.get("works_count", 0),
         }
     cache[short_id] = metrics
-    time.sleep(0.12)
+    time.sleep(0.1)
     return metrics
 
 
@@ -190,15 +191,18 @@ def match_categories(title: str, abstract: str, cfg: Dict[str, Any]) -> List[str
     matched = []
     for cat_key, cat_info in cfg["categories"].items():
         for kw in cat_info["match_keywords"]:
-            if kw.lower() in text:
+            if re.search(r"\b" + re.escape(kw.lower()) + r"\b", text):
                 matched.append(cat_key)
                 break
     return matched
 
 
-def is_bee_related(title: str, abstract: str, cfg: Dict[str, Any]) -> bool:
+def is_domain_relevant(title: str, abstract: str, cfg: Dict[str, Any]) -> bool:
     text = f"{title} {abstract}".lower()
-    return any(kw.lower() in text for kw in cfg.get("cns_bee_required_keywords", []))
+    return any(
+        re.search(r"\b" + re.escape(kw.lower()) + r"\b", text)
+        for kw in cfg.get("cns_required_keywords", [])
+    )
 
 
 def is_excluded_title(title: str, cfg: Dict[str, Any]) -> bool:
@@ -269,8 +273,6 @@ def build_candidate_from_openalex(
         return None
 
     if cns_only:
-        if not is_cns_journal(journal_name, cfg):
-            return None
         tier_label, tier_score = "CNS及子刊", 40
         metrics = {}
     else:
@@ -287,10 +289,10 @@ def build_candidate_from_openalex(
             return None
 
     abstract = reconstruct_abstract(w.get("abstract_inverted_index"))
-    if len(abstract) < 120:
+    if len(abstract) < 100:
         return None
 
-    if cns_only and not is_bee_related(title, abstract, cfg):
+    if cns_only and not is_domain_relevant(title, abstract, cfg):
         return None
 
     matched_cats = match_categories(title, abstract, cfg)
@@ -321,7 +323,7 @@ def build_candidate_from_openalex(
         "authors_preview": authors_preview,
         "source_api": source_api,
         "pick_type": pick_type,
-        "pick_label": "🆕 今日最新上线" if pick_type == "fresh" else "🏛️ CNS 经典蜂学回顾",
+        "pick_label": "🆕 今日最新上线" if pick_type == "fresh" else "🏛️ CNS 顶刊深度精读",
     }
 
 
@@ -331,16 +333,10 @@ def fetch_fresh_candidates(
     cfg: Dict[str, Any],
     source_cache: Dict[str, Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """
-    Fetch genuinely fresh papers published online within [bj_today - fresh_window_days, bj_today].
-    Covers yesterday 08:30 -> today 08:30 CST plus cross-timezone indexing buffer,
-    while strictly rejecting any paper whose publication_date is older than min_pub_date.
-    """
     min_pub_date = bj_today - dt.timedelta(days=fresh_window_days)
     from_date_str = min_pub_date.isoformat()
     candidates: Dict[str, Dict[str, Any]] = {}
 
-    # 1. OpenAlex (by publication_date and created_date)
     for cat_info in cfg["categories"].values():
         for query in cat_info["openalex_queries"]:
             params = {
@@ -361,7 +357,7 @@ def fetch_fresh_candidates(
                     candidates[cand["doi"]] = cand
             time.sleep(0.15)
 
-    # 2. PubMed supplement (strictly enforcing OpenAlex publication_date >= min_pub_date)
+    # PubMed supplement (strictly enforcing OpenAlex publication_date >= min_pub_date)
     extra_dois: List[str] = []
     mindate = from_date_str.replace("-", "/")
     maxdate = bj_today.strftime("%Y/%m/%d")
@@ -370,7 +366,7 @@ def fetch_fresh_candidates(
         params = {
             "db": "pubmed",
             "term": cat_info["pubmed_query"],
-            "datetype": "edat",  # Entrez date (when it went online in PubMed)
+            "datetype": "edat",
             "mindate": mindate,
             "maxdate": maxdate,
             "retmax": 25,
@@ -406,7 +402,6 @@ def fetch_fresh_candidates(
         w = safe_get_json(f"{OPENALEX_BASE}/works/https://doi.org/{doi}")
         if not w:
             continue
-        # Strictly require publication_date >= min_pub_date so old re-indexed PubMed records NEVER slip in!
         cand = build_candidate_from_openalex(
             w, cfg, source_cache, min_pub_date=min_pub_date,
             pick_type="fresh", source_api="PubMed+OpenAlex", cns_only=False,
@@ -418,7 +413,7 @@ def fetch_fresh_candidates(
     return list(candidates.values())
 
 
-def fetch_cns_bee_backfill(
+def fetch_cns_deep_dive_papers(
     needed: int,
     cfg: Dict[str, Any],
     registry: Dict[str, Any],
@@ -427,33 +422,47 @@ def fetch_cns_bee_backfill(
     source_cache: Dict[str, Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
     """
-    When fresh papers < daily_min_papers, backfill unseen bee papers previously published in CNS & sub-journals.
-    Pages through OpenAlex (sorted by cited_by_count desc, then publication_date desc) so we never run out
-    and never repeat a previously pushed paper.
+    Directly filters OpenAlex by verified CNS & flagship sub-journal Source IDs
+    (Nature, Science, Cell, Nature Communications, Science Advances, Current Biology)
+    one journal at a time so queries are fast, clean, and NEVER return 0.
     """
     if needed <= 0:
         return []
 
     collected: List[Dict[str, Any]] = []
-    queries = cfg.get("cns_bee_backfill_queries") or ["\"honey bee\" OR \"Apis mellifera\" OR \"bumblebee\""]
+    source_ids = cfg.get("cns_source_ids") or [
+        "S137773608", "S3880285", "S110447773", "S64187185", "S2737427234", "S128425624"
+    ]
+    queries = cfg.get("cns_deep_dive_queries") or ["honey bee", "bumblebee", "social insect"]
 
-    # Alternate between recent CNS bee papers and high-impact classic CNS bee papers
-    sort_modes = ["publication_date:desc", "cited_by_count:desc"]
-    for sort_mode in sort_modes:
+    # Rotate journal order by day of year so different CNS journals get featured across days
+    day_offset = dt.date.today().timetuple().tm_yday % len(source_ids)
+    rotated_sources = source_ids[day_offset:] + source_ids[:day_offset]
+
+    search_plans = [
+        ("from_publication_date:2018-01-01", "cited_by_count:desc"),
+        ("from_publication_date:2022-01-01", "publication_date:desc"),
+        ("", "cited_by_count:desc"),
+    ]
+
+    for date_clause, sort_mode in search_plans:
         if len(collected) >= needed:
             break
-        for page in range(1, 6):
+        for sid in rotated_sources:
             if len(collected) >= needed:
                 break
             for query in queries:
                 if len(collected) >= needed:
                     break
+                filter_parts = [f"primary_location.source.id:{sid}", "type:article|review", "has_abstract:true"]
+                if date_clause:
+                    filter_parts.append(date_clause)
                 params = {
                     "search": query,
-                    "filter": "type:article|review,has_abstract:true",
+                    "filter": ",".join(filter_parts),
                     "sort": sort_mode,
-                    "per-page": 50,
-                    "page": page,
+                    "per-page": 20,
+                    "page": 1,
                 }
                 data = safe_get_json(f"{OPENALEX_BASE}/works", params=params)
                 if not data or not data.get("results"):
@@ -463,7 +472,7 @@ def fetch_cns_bee_backfill(
                         break
                     cand = build_candidate_from_openalex(
                         w, cfg, source_cache, min_pub_date=None,
-                        pick_type="cns_classic", source_api="OpenAlex-CNS", cns_only=True,
+                        pick_type="cns_deep_dive", source_api="OpenAlex-CNS", cns_only=True,
                     )
                     if not cand:
                         continue
@@ -556,13 +565,13 @@ def call_llm_json(prompt: str) -> Optional[Dict[str, Any]]:
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
-                "temperature": 0.25,
+                "temperature": 0.3,
                 "responseMimeType": "application/json",
             },
         }
         for attempt in range(3):
             try:
-                resp = requests.post(url, json=payload, timeout=60)
+                resp = requests.post(url, json=payload, timeout=90)
                 if resp.status_code == 200:
                     text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
                     if text.startswith("```"):
@@ -586,16 +595,16 @@ def call_llm_json(prompt: str) -> Optional[Dict[str, Any]]:
         headers = {"Authorization": f"Bearer {openai_key}", "Content-Type": "application/json"}
         payload = {
             "model": model,
-            "temperature": 0.25,
+            "temperature": 0.3,
             "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": "你是一位严谨的蜂类生物、蜂产品与社会性昆虫领域科研编辑，擅长提炼高水平英文论文核心并客观梳理学者研究脉络。请始终输出合法 JSON。"},
+                {"role": "system", "content": "你是一位资深的蜂类生物、蜂产品与社会性昆虫领域顶刊编辑与审稿人，擅长精炼文献核心、客观梳理学者脉络，以及深度拆解 CNS 顶刊的选题构思与讲故事逻辑。请始终输出合法 JSON。"},
                 {"role": "user", "content": prompt},
             ],
         }
         for attempt in range(3):
             try:
-                resp = requests.post(url, headers=headers, json=payload, timeout=60)
+                resp = requests.post(url, headers=headers, json=payload, timeout=90)
                 if resp.status_code == 200:
                     text = resp.json()["choices"][0]["message"]["content"].strip()
                     if text.startswith("```"):
@@ -615,14 +624,13 @@ def call_llm_json(prompt: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def summarize_paper(paper: Dict[str, Any], first_prof: Dict[str, Any], corr_prof: Dict[str, Any]) -> Dict[str, Any]:
-    prompt = f"""请阅读以下英文论文信息与一作/通讯作者的真实历史发表记录，输出严格符合结构的简体中文 JSON 摘要。
+def summarize_fresh_paper(paper: Dict[str, Any], first_prof: Dict[str, Any], corr_prof: Dict[str, Any]) -> Dict[str, Any]:
+    prompt = f"""请阅读以下最新发表的英文论文信息与一作/通讯作者的真实历史发表记录，输出严格符合结构的简体中文 JSON 速览。
 
 【论文信息】
 - 英文标题：{paper['title']}
 - 期刊：{paper['journal']} ({paper['journal_tier']})
 - 发表日期：{paper['publication_date']}
-- 收录类型：{paper['pick_label']}
 - 摘要：{paper['abstract']}
 
 【第一作者真实画像（OpenAlex）】
@@ -631,16 +639,16 @@ def summarize_paper(paper: Dict[str, Any], first_prof: Dict[str, Any], corr_prof
 【通讯/末位作者真实画像（OpenAlex）】
 {json.dumps(corr_prof, ensure_ascii=False)}
 
-请返回严格 JSON，字段如下：
+请返回严格 JSON：
 {{
   "title_zh": "准确、专业的中文标题",
-  "one_sentence_takeaway": "一句话核心结论（40-70字，直接说清科学发现或技术突破，不要空话）",
+  "one_sentence_takeaway": "一句话核心结论（40-70字，直接说清科学发现或技术突破）",
   "key_points": [
     "研究背景与方法：简明交代研究对象、核心实验或分析手段",
     "关键实验结果：用具体发现或机制说明核心结果",
     "学术或应用价值：对蜂类生物/蜂产品/社会性昆虫领域的启发或意义"
   ],
-  "author_lineage": "基于上面提供的真实历史代表作（top_works）与 h_index，简要梳理通讯作者或第一作者在该领域的研究脉络（80-140字）。如果第一作者和通讯作者为同一人，只介绍一次即可。如果两位作者的 is_established 均为 false 或历史代表作与本领域关联不明显，请如实写明其单位与方向，严禁编造不存在的论文或头衔。"
+  "author_lineage": "基于真实历史代表作（top_works）与 h_index 梳理通讯作者或第一作者的研究脉络（80-140字）。若一作与通讯为同一人只介绍一次；严禁编造不存在的论文。"
 }}
 """
     res = call_llm_json(prompt)
@@ -650,10 +658,68 @@ def summarize_paper(paper: Dict[str, Any], first_prof: Dict[str, Any], corr_prof
             "one_sentence_takeaway": res.get("one_sentence_takeaway", ""),
             "key_points": res.get("key_points", [])[:3],
             "author_lineage": res.get("author_lineage", ""),
-            "summarized_by_llm": True,
+            "deep_dive": None,
         }
 
-    short_abs = paper["abstract"][:260] + ("..." if len(paper["abstract"]) > 260 else "")
+    return _fallback_summary(paper, first_prof, corr_prof, is_deep_dive=False)
+
+
+def summarize_cns_deep_dive(paper: Dict[str, Any], first_prof: Dict[str, Any], corr_prof: Dict[str, Any]) -> Dict[str, Any]:
+    prompt = f"""你是一位经验丰富的 Nature/Science/Cell 领域审稿人与科研导师。今天没有新发表的蜂学文献，因此请对这篇发表在 {paper['journal']} 的高水平论文进行【深度精读与顶刊讲故事拆解】，帮助科研人员深入理解并学习顶刊写作构思。
+
+【论文信息】
+- 英文标题：{paper['title']}
+- 期刊：{paper['journal']}
+- 发表日期：{paper['publication_date']}（总被引：{paper.get('cited_by_count', 0)}）
+- 摘要：{paper['abstract']}
+
+【第一作者真实画像（OpenAlex）】
+{json.dumps(first_prof, ensure_ascii=False)}
+
+【通讯/末位作者真实画像（OpenAlex）】
+{json.dumps(corr_prof, ensure_ascii=False)}
+
+请基于摘要与科学逻辑进行严谨、有深度的中文解读（严禁编造摘要未提及的具体实验数字），返回严格 JSON：
+{{
+  "title_zh": "准确、有学术张力的中文标题",
+  "one_sentence_takeaway": "一句话高度凝练这篇文章最核心的突破（50-80字）",
+  "deep_dive": {{
+    "background_and_question": "1. 背景与科学问题的提出（150-220字）：交代领域长期悬而未决的痛点或知识空白，以及本文是如何精准切入并提出核心科学问题的。",
+    "approach_and_methods": "2. 研究思路与方法（150-220字）：拆解作者的整体研究设计逻辑、模式物种/样本选择与关键技术手段，说明为什么这套方法能回答上述科学问题。",
+    "results_and_conclusions": "3. 重要结果与核心结论（150-240字）：按逻辑层次提炼本文获得的关键发现、机制揭示与最终核心结论。",
+    "significance": "4. 研究的意义与启示（120-180字）：评价该研究对蜂类生物/蜂产品/社会性昆虫乃至更广泛生态/进化/生命科学领域的理论突破或应用价值。",
+    "storytelling_breakdown": "5. 顶刊如何构思与讲故事（180-260字）：从顶刊编辑和审稿人视角，拆解这篇文章的『讲故事』技巧——例如：如何用大问题包装具体蜂类现象、如何制造认知反差或悬念、如何层层递进组织证据链、以及对我们自己构思高水平论文的可借鉴之处。"
+  }},
+  "author_lineage": "基于上面提供的真实历史代表作（top_works）与 h_index，梳理通讯作者或第一作者在该领域的深耕脉络（100-150字）。若一作与通讯为同一人只介绍一次；严禁编造不存在的论文。"
+}}
+"""
+    res = call_llm_json(prompt)
+    if res and isinstance(res, dict) and res.get("title_zh") and isinstance(res.get("deep_dive"), dict):
+        dd = res["deep_dive"]
+        return {
+            "title_zh": res.get("title_zh", paper["title"]),
+            "one_sentence_takeaway": res.get("one_sentence_takeaway", ""),
+            "key_points": [],
+            "author_lineage": res.get("author_lineage", ""),
+            "deep_dive": {
+                "background_and_question": dd.get("background_and_question", ""),
+                "approach_and_methods": dd.get("approach_and_methods", ""),
+                "results_and_conclusions": dd.get("results_and_conclusions", ""),
+                "significance": dd.get("significance", ""),
+                "storytelling_breakdown": dd.get("storytelling_breakdown", ""),
+            },
+        }
+
+    return _fallback_summary(paper, first_prof, corr_prof, is_deep_dive=True)
+
+
+def _fallback_summary(
+    paper: Dict[str, Any],
+    first_prof: Dict[str, Any],
+    corr_prof: Dict[str, Any],
+    is_deep_dive: bool,
+) -> Dict[str, Any]:
+    short_abs = paper["abstract"][:320] + ("..." if len(paper["abstract"]) > 320 else "")
     lineage_parts = []
     seen_names = set()
     for role, prof in (("通讯作者", corr_prof), ("第一作者", first_prof)):
@@ -665,17 +731,20 @@ def summarize_paper(paper: Dict[str, Any], first_prof: Dict[str, Any], corr_prof
                 if w.get("title")
             )
             lineage_parts.append(
-                f"{role} {prof['name']}（{prof['institution'] or '单位未详'}，h-index={prof['h_index']}，总被引 {prof['cited_by_count']}）长期深耕相关领域，代表作包括：{works_str}。"
+                f"{role} {prof['name']}（{prof['institution'] or '单位未详'}，h-index={prof['h_index']}，总被引 {prof['cited_by_count']}）代表作：{works_str}。"
             )
     return {
         "title_zh": paper["title"],
-        "one_sentence_takeaway": "（大模型调用未返回结果，当前展示英文摘要节选）" + short_abs,
-        "key_points": [
-            f"发表于 {paper['journal']}（{paper['journal_tier']}），发表日期 {paper['publication_date']}。",
-            "请检查 GitHub Secrets/Variables 中的大模型 API Key 与模型名配置。",
-        ],
+        "one_sentence_takeaway": "（大模型调用未返回结果，当前展示英文摘要）" + short_abs,
+        "key_points": [f"发表于 {paper['journal']}（{paper['publication_date']}）。"],
         "author_lineage": " ".join(lineage_parts) if lineage_parts else "详见 OpenAlex 作者档案。",
-        "summarized_by_llm": False,
+        "deep_dive": None if not is_deep_dive else {
+            "background_and_question": short_abs,
+            "approach_and_methods": "请检查大模型 API Key/配额后重新运行以生成完整五维精读。",
+            "results_and_conclusions": "",
+            "significance": "",
+            "storytelling_breakdown": "",
+        },
     }
 
 
@@ -726,15 +795,15 @@ def main() -> None:
         except Exception:
             pass
 
-    min_papers = int(cfg.get("daily_min_papers", 10))
     max_papers = int(cfg.get("daily_max_papers", 15))
-    fresh_window_days = int(cfg.get("fresh_window_days", 2))
+    fresh_window_days = int(cfg.get("fresh_window_days", 4))
+    cns_deep_dive_count = int(cfg.get("cns_deep_dive_count", 2))
 
     source_cache: Dict[str, Dict[str, Any]] = {}
     batch_dois: Set[str] = set()
     batch_titles: Set[str] = set()
 
-    # Stage 1: Fresh online papers (yesterday 08:30 -> today 08:30 CST, with timezone buffer)
+    # Stage 1: Fresh online papers
     print(f"[INFO] Stage 1: Fetching fresh papers online within last {fresh_window_days} days...")
     fresh_raw = fetch_fresh_candidates(bj_today, fresh_window_days, cfg, source_cache)
     fresh_raw.sort(key=lambda x: (x["score"], x["publication_date"]), reverse=True)
@@ -752,13 +821,15 @@ def main() -> None:
     fresh_count = len(selected)
     print(f"[INFO] Stage 1 selected {fresh_count} fresh online papers.")
 
-    # Stage 2: If fewer than min_papers (10), backfill unseen CNS bee papers
-    if len(selected) < min_papers:
-        needed = min_papers - len(selected)
-        print(f"[INFO] Stage 2: Backfilling {needed} unseen CNS bee papers...")
-        backfill = fetch_cns_bee_backfill(needed, cfg, registry, batch_dois, batch_titles, source_cache)
-        selected.extend(backfill)
-        print(f"[INFO] Stage 2 added {len(backfill)} CNS bee classic papers. Total: {len(selected)}.")
+    # Stage 2: If 0 fresh papers today, switch to CNS Deep-Dive Mode (2 unseen CNS papers)
+    mode = "daily_fresh"
+    if fresh_count == 0:
+        mode = "cns_deep_dive"
+        print(f"[INFO] Stage 2: No fresh papers today. Selecting {cns_deep_dive_count} unseen CNS papers for deep-dive analysis...")
+        selected = fetch_cns_deep_dive_papers(
+            cns_deep_dive_count, cfg, registry, batch_dois, batch_titles, source_cache
+        )
+        print(f"[INFO] Stage 2 selected {len(selected)} CNS deep-dive papers.")
 
     enriched_papers: List[Dict[str, Any]] = []
     for idx, p in enumerate(selected, 1):
@@ -773,7 +844,11 @@ def main() -> None:
         else:
             corr_prof = enrich_author_profile(p.get("corresponding_author"))
 
-        summary = summarize_paper(p, first_prof, corr_prof)
+        if p["pick_type"] == "cns_deep_dive":
+            summary = summarize_cns_deep_dive(p, first_prof, corr_prof)
+        else:
+            summary = summarize_fresh_paper(p, first_prof, corr_prof)
+
         enriched_papers.append({
             "id": f"{today_str}-{idx:02d}",
             "doi": p["doi"],
@@ -783,12 +858,14 @@ def main() -> None:
             "journal": p["journal"],
             "journal_tier": p["journal_tier"],
             "publication_date": p["publication_date"],
+            "cited_by_count": p.get("cited_by_count", 0),
             "pick_type": p["pick_type"],
             "pick_label": p["pick_label"],
             "categories": p["categories"],
             "category_labels": [cfg["categories"][c]["label"] for c in p["categories"]],
             "one_sentence_takeaway": summary["one_sentence_takeaway"],
             "key_points": summary["key_points"],
+            "deep_dive": summary["deep_dive"],
             "author_lineage": summary["author_lineage"],
             "authors_preview": p["authors_preview"],
             "first_author": {
@@ -811,20 +888,19 @@ def main() -> None:
         norm_t = normalize_title(p["title"])
         if norm_t:
             registry["titles"][norm_t] = today_str
-        # Gentle pacing to avoid Gemini free-tier RPM spikes
-        time.sleep(1.2)
+        time.sleep(1.5)
 
-    classic_count = sum(1 for p in enriched_papers if p["pick_type"] == "cns_classic")
+    deep_dive_count = sum(1 for p in enriched_papers if p["pick_type"] == "cns_deep_dive")
     digest_payload = {
         "date": today_str,
+        "mode": mode,
         "generated_at": bj_now.strftime("%Y-%m-%d %H:%M CST"),
         "count": len(enriched_papers),
         "fresh_count": fresh_count,
-        "classic_count": classic_count,
+        "deep_dive_count": deep_dive_count,
         "papers": enriched_papers,
     }
 
-    dated_json = DATA_DIR / f"{today_str}.json"
     dated_js = DATA_DIR / f"{today_str}.js"
     write_json_and_js(dated_json, dated_js, "BEE_LIT_CURRENT_DAY", digest_payload)
     write_json_and_js(DATA_DIR / "latest.json", DATA_DIR / "latest.js", "BEE_LIT_LATEST", digest_payload)
@@ -834,18 +910,20 @@ def main() -> None:
         today_str,
         {
             "date": today_str,
+            "mode": mode,
             "count": len(enriched_papers),
             "fresh_count": fresh_count,
-            "classic_count": classic_count,
+            "deep_dive_count": deep_dive_count,
             "cns_count": cns_count,
             "file": f"data/{today_str}.json",
             "js_file": f"data/{today_str}.js",
         },
     )
     save_seen_registry(registry)
-    print(f"[DONE] Saved {len(enriched_papers)} papers ({fresh_count} fresh + {classic_count} CNS bee classics) to {dated_json}")
+    print(f"[DONE] Mode={mode}. Saved {len(enriched_papers)} papers to {dated_json}")
 
 
 if __name__ == "__main__":
     main()
+
 
