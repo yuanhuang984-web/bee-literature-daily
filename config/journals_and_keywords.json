@@ -1,62 +1,92 @@
 {
   "daily_min_papers": 10,
   "daily_max_papers": 15,
-  "fresh_window_days": 2,
-  "min_journal_2yr_citedness": 3.8,
-  "min_journal_h_index": 55,
-  "cns_bee_backfill_queries": [
-    "\"honey bee\" OR \"Apis mellifera\" OR \"Apis cerana\"",
-    "\"bumblebee\" OR \"Bombus\" OR \"stingless bee\" OR \"solitary bee\" OR \"honeybee\"",
-    "\"bee pollination\" OR \"bee colony\" OR \"bee gut\" OR \"royal jelly\" OR \"propolis\""
+  "fresh_window_days": 4,
+  "cns_deep_dive_count": 2,
+  "min_journal_2yr_citedness": 3.0,
+  "min_journal_h_index": 40,
+  "cns_source_ids": [
+    "S137773608",
+    "S3880285",
+    "S110447773",
+    "S64187185",
+    "S2737427234",
+    "S128425624"
   ],
-  "cns_bee_required_keywords": [
-    "honey bee", "honeybee", "apis mellifera", "apis cerana", "apis dorsata", "apis florea",
-    "bumblebee", "bumble bee", "bombus", "stingless bee", "meliponini", "solitary bee",
-    "osmia", "megachile", "xylocopa", "varroa", "bee colony", "bee gut", "bee pollination",
-    "waggle dance", "propolis", "royal jelly", "bee venom", "melittin", "bee pollen"
+  "cns_issns": [
+    "0028-0836",
+    "0036-8075",
+    "0092-8674",
+    "2041-1723",
+    "2375-2548",
+    "0960-9822",
+    "2397-334X",
+    "2058-5276",
+    "1061-4036",
+    "2662-1355",
+    "1097-6256",
+    "1931-3128",
+    "2211-1247",
+    "2055-0278",
+    "1552-4450",
+    "2399-3642"
+  ],
+  "cns_deep_dive_queries": [
+    "\"honey bee\" OR \"Apis mellifera\" OR \"Apis cerana\" OR \"honeybee\"",
+    "\"bumblebee\" OR \"Bombus\" OR \"stingless bee\" OR \"solitary bee\" OR \"wild bee\" OR \"pollinator\"",
+    "\"social insect\" OR \"eusocial\" OR \"propolis\" OR \"royal jelly\" OR \"bee venom\""
+  ],
+  "cns_required_keywords": [
+    "bee", "bees", "apidae", "apoidea", "apis", "bombus", "osmia", "megachile",
+    "trigona", "melipona", "xylocopa", "varroa", "honey", "propolis", "royal jelly",
+    "bee venom", "melittin", "bee pollen", "pollinator", "social insect", "eusocial",
+    "caste differentiation", "formicidae", "ant colony", "termite", "polistes", "vespa"
   ],
   "categories": {
     "bee_biology": {
       "label": "蜂类生物",
       "color": "#d97706",
       "openalex_queries": [
-        "\"honey bee\" OR \"Apis mellifera\" OR \"Apis cerana\"",
-        "\"bumblebee\" OR \"Bombus\" OR \"stingless bee\" OR \"solitary bee\""
+        "\"honey bee\" OR \"honeybee\" OR \"Apis mellifera\" OR \"Apis cerana\" OR \"Apidae\"",
+        "\"bumblebee\" OR \"Bombus\" OR \"stingless bee\" OR \"solitary bee\" OR \"wild bee\" OR \"Osmia\" OR \"Megachile\"",
+        "\"bee pollination\" OR \"bee colony\" OR \"bee gut\" OR \"Varroa\" OR \"bee foraging\" OR \"bee brain\""
       ],
-      "pubmed_query": "(\"Apis mellifera\"[Title/Abstract] OR \"Apis cerana\"[Title/Abstract] OR \"honey bee\"[Title/Abstract] OR \"bumblebee\"[Title/Abstract] OR \"Bombus\"[Title/Abstract] OR \"stingless bee\"[Title/Abstract] OR \"solitary bee\"[Title/Abstract])",
+      "pubmed_query": "(\"Apis mellifera\"[Title/Abstract] OR \"Apis cerana\"[Title/Abstract] OR \"honey bee\"[Title/Abstract] OR \"honeybee\"[Title/Abstract] OR \"bumblebee\"[Title/Abstract] OR \"Bombus\"[Title/Abstract] OR \"stingless bee\"[Title/Abstract] OR \"solitary bee\"[Title/Abstract] OR \"wild bees\"[Title/Abstract] OR \"Apidae\"[Title/Abstract])",
       "match_keywords": [
         "honey bee", "honeybee", "apis mellifera", "apis cerana", "apis dorsata", "apis florea",
-        "bumblebee", "bumble bee", "bombus", "stingless bee", "meliponini", "solitary bee",
-        "osmia", "megachile", "xylocopa", "varroa", "bee pollination", "bee gut", "honey bee queen",
-        "foraging bee", "waggle dance", "bee colony"
+        "bumblebee", "bumble bee", "bombus", "stingless bee", "meliponini", "melipona", "trigona",
+        "solitary bee", "wild bee", "wild bees", "mason bee", "leafcutter bee", "carpenter bee",
+        "osmia", "megachile", "xylocopa", "apidae", "apoidea", "varroa", "bee pollination",
+        "bee gut", "bee colony", "bee brain", "bee foraging", "waggle dance", "queen bee", "worker bee",
+        "drone bee", "bee virus", "deformed wing virus", "nosema", "bees"
       ]
     },
     "bee_products": {
       "label": "蜂产品",
       "color": "#b45309",
       "openalex_queries": [
-        "\"propolis\" OR \"royal jelly\" OR \"bee venom\" OR \"melittin\"",
-        "\"bee pollen\" OR \"beeswax\" OR (\"honey\" AND (\"bioactive\" OR \"antioxidant\" OR \"antimicrobial\" OR \"metabolomics\" OR \"polyphenol\" OR \"manuka\"))"
+        "\"propolis\" OR \"royal jelly\" OR \"bee venom\" OR \"melittin\" OR \"apamin\"",
+        "\"bee pollen\" OR \"beeswax\" OR \"bee bread\" OR (\"honey\" AND (\"bioactive\" OR \"antioxidant\" OR \"antimicrobial\" OR \"metabolomics\" OR \"polyphenol\" OR \"manuka\" OR \"adulteration\"))"
       ],
-      "pubmed_query": "(\"propolis\"[Title/Abstract] OR \"royal jelly\"[Title/Abstract] OR \"bee venom\"[Title/Abstract] OR \"melittin\"[Title/Abstract] OR \"bee pollen\"[Title/Abstract] OR \"manuka honey\"[Title/Abstract])",
+      "pubmed_query": "(\"propolis\"[Title/Abstract] OR \"royal jelly\"[Title/Abstract] OR \"bee venom\"[Title/Abstract] OR \"melittin\"[Title/Abstract] OR \"bee pollen\"[Title/Abstract] OR \"bee bread\"[Title/Abstract] OR \"manuka honey\"[Title/Abstract])",
       "match_keywords": [
         "propolis", "royal jelly", "bee venom", "melittin", "apamin", "bee pollen",
         "beeswax", "bee bread", "manuka honey", "honey bioactive", "honey polyphenol",
         "honey antimicrobial", "honey antioxidant", "honey adulteration", "honey metabolomics",
-        "major royal jelly protein", "mrjp"
+        "major royal jelly protein", "mrjp", "raw honey", "floral honey"
       ]
     },
     "social_insects": {
       "label": "社会性昆虫",
       "color": "#047857",
       "openalex_queries": [
-        "\"social insect\" OR \"eusocial\" OR \"eusociality\" OR \"caste differentiation\"",
+        "\"social insect\" OR \"social insects\" OR \"eusocial\" OR \"eusociality\" OR \"caste differentiation\"",
         "(\"ant colony\" OR \"Formicidae\" OR \"termite\" OR \"social wasp\" OR \"Polistes\" OR \"Vespa\") AND (\"social\" OR \"colony\" OR \"caste\" OR \"queen\" OR \"behavior\" OR \"genome\")"
       ],
       "pubmed_query": "(\"social insects\"[Title/Abstract] OR \"eusociality\"[Title/Abstract] OR \"eusocial\"[Title/Abstract] OR \"caste differentiation\"[Title/Abstract] OR ((\"ant colony\"[Title/Abstract] OR \"Formicidae\"[Title/Abstract] OR \"termite\"[Title/Abstract] OR \"Polistes\"[Title/Abstract]) AND (\"social\"[Title/Abstract] OR \"caste\"[Title/Abstract] OR \"colony\"[Title/Abstract])))",
       "match_keywords": [
         "social insect", "eusocial", "caste differentiation", "division of labor", "superorganism",
-        "formicidae", "ant colony", "ants", "termite", "isoptera", "social wasp", "polistes",
+        "formicidae", "ant colony", "termite", "isoptera", "social wasp", "polistes",
         "vespa", "vespula", "trophallaxis", "colony organization", "kin selection", "queen pheromone",
         "swarm intelligence", "collective behavior"
       ]
@@ -143,6 +173,11 @@
     "Journal of Experimental Biology",
     "Apidologie",
     "Journal of Apicultural Research",
+    "Journal of Insect Physiology",
+    "Insect Molecular Biology",
+    "Pest Management Science",
+    "Journal of Economic Entomology",
+    "Environmental Entomology",
     "Food Chemistry",
     "Journal of Agricultural and Food Chemistry",
     "Comprehensive Reviews in Food Science and Food Safety",
@@ -184,11 +219,8 @@
     "healthcare",
     "diagnostics",
     "life",
-    "biology",
     "microorganisms",
-    "insects",
     "molecules",
-    "foods",
     "antioxidants",
     "nutrients",
     "international journal of molecular sciences",
