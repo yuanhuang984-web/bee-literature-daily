@@ -1,11 +1,12 @@
 window.BEE_LIT_MANIFEST = {
-  "updated_at": "2026-12-29 09:56 CST",
+  "updated_at": "2026-12-29 10:38 CST",
   "dates": [
     {
       "date": "2026-12-29",
-      "count": 0,
-      "fresh_count": 0,
-      "classic_count": 0,
+      "mode": "daily_fresh",
+      "count": 7,
+      "fresh_count": 7,
+      "deep_dive_count": 0,
       "cns_count": 0,
       "file": "data/2026-12-29.json",
       "js_file": "data/2026-12-29.js"
