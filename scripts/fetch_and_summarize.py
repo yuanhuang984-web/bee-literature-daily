@@ -715,6 +715,17 @@ def main() -> None:
     bj_today = bj_now.date()
     today_str = bj_today.isoformat()
 
+    dated_json = DATA_DIR / f"{today_str}.json"
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    if event_name == "schedule" and dated_json.exists():
+        try:
+            existing = json.loads(dated_json.read_text(encoding="utf-8"))
+            if existing.get("count", 0) > 0:
+                print(f"[INFO] Digest for {today_str} already exists ({existing['count']} papers). Skipping backup cron run.")
+                return
+        except Exception:
+            pass
+
     min_papers = int(cfg.get("daily_min_papers", 10))
     max_papers = int(cfg.get("daily_max_papers", 15))
     fresh_window_days = int(cfg.get("fresh_window_days", 2))
@@ -837,5 +848,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-if __name__ == "__main__":
-    main()
+
