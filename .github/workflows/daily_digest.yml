@@ -3,17 +3,27 @@ name: Daily Bee & Social Insects Literature Digest
 on:
   schedule:
     # 避开整点/半点高峰：每天北京时间 08:17 (UTC 00:17) 主触发，08:43 (UTC 00:43) 兜底防漏
-    # 脚本已内置当日去重保护：如果 08:17 已成功生成当日数据，08:43 会自动跳过，不会重复推送
     - cron: '17 0 * * *'
     - cron: '43 0 * * *'
-  # 支持在 GitHub Actions 页面随时点击 "Run workflow" 手动触发（手动触发始终会重新生成）
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'data/**'
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   fetch-and-publish:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -49,3 +59,28 @@ jobs:
             git commit -m "chore: daily literature digest $(date +'%Y-%m-%d')"
             git push
           fi
+
+  deploy-pages:
+    needs: fetch-and-publish
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
