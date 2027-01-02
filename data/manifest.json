@@ -1,6 +1,16 @@
 {
-  "updated_at": "2027-01-01 15:04 CST",
+  "updated_at": "2027-01-02 14:35 CST",
   "dates": [
+    {
+      "date": "2027-01-02",
+      "mode": "daily_fresh",
+      "count": 7,
+      "fresh_count": 7,
+      "deep_dive_count": 0,
+      "cns_count": 0,
+      "file": "data/2027-01-02.json",
+      "js_file": "data/2027-01-02.js"
+    },
     {
       "date": "2027-01-01",
       "mode": "daily_fresh",
